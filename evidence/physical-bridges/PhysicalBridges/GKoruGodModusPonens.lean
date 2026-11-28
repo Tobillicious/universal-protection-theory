@@ -504,7 +504,7 @@ theorem renewal_supplies_nat_thesis
     {P A : Type}
     (F : FeasibleOrder P A)
     (r : ParticularRelations Nat P)
-    (carrier : P → Index) (owed : P → Prop)
+    (carrier : P → PhysicalBridges.FrozenBCRDEvents.Index) (owed : P → Prop)
     (hFiveInitial : ∀ p, owed p → FiveAt r 0 p)
     (hFiveRetained : ∀ n p, owed p → FiveAt r n p → FiveAt r (n+1) p)
     (hMaxInitial : ∀ p, owed p → MaximalAt F 0 p)
