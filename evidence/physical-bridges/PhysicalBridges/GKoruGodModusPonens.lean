@@ -1,6 +1,8 @@
 import PhysicalBridges.G3QGConstruction
 import PhysicalBridges.G3GeodesicBridge
 import PhysicalBridges.IntrinsicStandingRepair
+import PhysicalBridges.ChandrasekaranFullG3
+import PhysicalBridges.G3SixDutyRenewal
 
 /-!
 # G Koru God — four-step modus ponens
@@ -479,5 +481,53 @@ theorem concrete_g_every_indexed_stage {I : Type u} (stage : I → Nat) :
 #print axioms concrete_g_infinite_horizon
 #print axioms concrete_g_no_last_protected_step
 #print axioms concrete_g_every_indexed_stage
+
+/-! ## Reuse the existing six-duty renewal for the Chandrasekaran interface.
+
+On the Nat successor abstraction, a fixed owed population eliminates the
+new-particular branches by contradiction. The initial and retained five
+duties, feasible frontier and maximality meaning are still independent
+inputs. This is not a proof of the thesis on actual gravitational states.
+-/
+
+open PhysicalBridges.ChandrasekaranFullG3
+open PhysicalBridges.ChandrasekaranReduction
+open PhysicalBridges.CathedralFullX3Assembly
+open PhysicalBridges.KoruObjectiveWholeU
+open PhysicalBridges.KoruWholeUSixDutyWebJoin
+open PhysicalBridges.OriginalKeystonePositiveWholeTest
+open PhysicalBridges.EverestActualWEventJoin
+open PhysicalBridges.G3SixDutyRenewal
+open PhysicalBridges.G3FeasibleMaximalityRenewal
+
+theorem renewal_supplies_nat_thesis
+    {P A : Type}
+    (F : FeasibleOrder P A)
+    (r : ParticularRelations Nat P)
+    (carrier : P → Index) (owed : P → Prop)
+    (hFiveInitial : ∀ p, owed p → FiveAt r 0 p)
+    (hFiveRetained : ∀ n p, owed p → FiveAt r n p → FiveAt r (n+1) p)
+    (hMaxInitial : ∀ p, owed p → MaximalAt F 0 p)
+    (hSame : ∀ n p, owed p → F.selected (n+1) p = F.selected n p)
+    (hFeasible : ∀ n p, owed p → F.feasible (n+1) p (F.selected n p))
+    (hFrontier : ∀ n p, owed p → NoNewSuperiorAlternative F n p)
+    (hMeaning : MaximalityMeaning F r (fun _ p => owed p)) :
+    ForwardRealEventReflection natDynamics.step natDynamics.clock
+      positiveWholeU sixDiagonalRoles carrier r owed := by
+  have hSix := original_six_from_five_and_maximality_renewal
+    F r (fun _ p => owed p) hFiveInitial
+    (fun n p hp _ h => hFiveRetained n p hp h)
+    (fun _ _ hp hn => False.elim (hn hp))
+    hMaxInitial (fun n p hp _ => hSame n p hp)
+    (fun n p hp _ => hFeasible n p hp)
+    (fun n p hp _ => hFrontier n p hp)
+    (fun _ _ hp hn => False.elim (hn hp)) hMeaning
+  apply (reflection_positive_iff_X3 natDynamics.step natDynamics.clock carrier r owed).mpr
+  intro s t p ht hp
+  change t = Nat.succ s at ht
+  subst t
+  exact hSix s p hp
+
+#print axioms renewal_supplies_nat_thesis
 
 end PhysicalBridges.GKoruGodModusPonens
