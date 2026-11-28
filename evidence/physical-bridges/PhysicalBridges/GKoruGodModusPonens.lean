@@ -303,4 +303,51 @@ theorem guardian_x3_iff_six_universal_duties
 #print axioms complete_reversible_not_sufficient_for_x3
 #print axioms guardian_x3_iff_six_universal_duties
 
+/-! ## Something IS — the declared good
+
+The summit text (evidence/compiled-strongest/PARTS-XV-SUMMIT.md)
+declares Something IS as good. Keep that value premise explicit and
+distinguish goodness of existence from a claim about each particular.
+-/
+
+-- Valuation of propositions: the truth of a proposition and the value
+-- assigned to it are separate; their conjunction has a witness here.
+theorem something_is_declared_good {A : Type u} (observer : A)
+    (GoodOf : Prop → Prop) (hDeclared : GoodOf (G0 A)) :
+    G0 A ∧ GoodOf (G0 A) ∧ (∃ q : Prop, q ∧ GoodOf q) :=
+  ⟨(something_is observer).1, hDeclared,
+    ⟨G0 A, (something_is observer).1, hDeclared⟩⟩
+
+-- If the declaration concerns an existing particular itself, the
+-- stronger existential statement is immediate from its witness.
+theorem something_good_is_something {A : Type u}
+    (Good : A → Prop) :
+    (∃ x, Good x) → G0 A :=
+  fun ⟨x, _⟩ => ⟨x, rfl⟩
+
+theorem declared_particular_good {A : Type u}
+    (Good : A → Prop) (x : A) (hGood : Good x) :
+    G0 A ∧ (∃ y, Good y) :=
+  ⟨(something_is x).1, ⟨x, hGood⟩⟩
+
+-- The theological assertion is distinct from the witness of existence.
+-- A truth-valued theological proposition requires its own truth premise.
+theorem god_is_good_witness (God : Prop) (GoodOf : Prop → Prop)
+    (hGod : God) (hGodGood : GoodOf God) :
+    ∃ q : Prop, q ∧ GoodOf q :=
+  ⟨God, hGod, hGodGood⟩
+
+-- A declared good existential fact does not entail an arbitrary
+-- independent proposition (e.g. an independently specified God).
+theorem declared_existence_good_not_arbitrary_truth :
+    ∃ (GoodOf : Prop → Prop) (D : Prop),
+      G0 Unit ∧ GoodOf (G0 Unit) ∧ ¬ D :=
+  ⟨fun _ => True, False, (something_is ()).1, True.intro, fun h => h⟩
+
+#print axioms something_is_declared_good
+#print axioms something_good_is_something
+#print axioms declared_particular_good
+#print axioms god_is_good_witness
+#print axioms declared_existence_good_not_arbitrary_truth
+
 end PhysicalBridges.GKoruGodModusPonens
