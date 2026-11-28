@@ -1,5 +1,6 @@
 import PhysicalBridges.G3QGConstruction
 import PhysicalBridges.G3GeodesicBridge
+import PhysicalBridges.IntrinsicStandingRepair
 
 /-!
 # G Koru God — four-step modus ponens
@@ -349,5 +350,63 @@ theorem declared_existence_good_not_arbitrary_truth :
 #print axioms declared_particular_good
 #print axioms god_is_good_witness
 #print axioms declared_existence_good_not_arbitrary_truth
+
+/-! ## Intrinsic value of existence and universal standing
+
+The declared good is existence itself. The ethical premise is that every
+existing particular has intrinsic standing, not that every action is good.
+Reuse the original scope law rather than derive value from bare existence.
+-/
+
+open PhysicalBridges.IntrinsicStandingRepair
+
+-- A direct rendering of the declared ethical principle on a domain of
+-- existing particulars. Standing and satisfaction of duties are distinct.
+theorem declared_intrinsic_standing {A : Type u}
+    (observer : A) (Standing : A → Prop)
+    (hDeclared : ∀ x : A, Standing x) :
+    G0 A ∧ (∀ x : A, Standing x) :=
+  ⟨(something_is observer).1, hDeclared⟩
+
+-- The existing scope argument derives universal standing from one
+-- declared anchor and the stronger embedding-independence condition.
+theorem something_is_to_universal_standing
+    (Scope : (X : Type u) → (X → Prop))
+    (hIntrinsic : EmbeddingIndependent Scope)
+    {A : Type u} (a : A) (hDeclared : Scope A a) :
+    G0 A ∧ (∀ (Y : Type u) (b : Y), Scope Y b) :=
+  ⟨(something_is a).1, one_anchor_implies_universal Scope hIntrinsic a hDeclared⟩
+
+-- A real consequence of universal scope: maximal feasible preservation
+-- on that scope excludes needless existing loss in the original set model.
+theorem declared_good_to_no_needless_loss
+    (Scope : (X : Type u) → (X → Prop))
+    (hIntrinsic : EmbeddingIndependent Scope)
+    {A : Type u} (a : A) (hDeclared : Scope A a)
+    (Y : Type u) :
+    ∀ (F : (Y → Prop) → Prop) (o : Y → Prop),
+      ProjMax (Scope Y) F o → ¬ NeedlessLoss₁ F o :=
+  original_scope_law_across_every_type Scope hIntrinsic a hDeclared Y
+
+-- On a TheLaw frame, if intrinsic standing is recognized by the owed
+-- predicate, the existing six-duty theorem extends to every particular.
+-- Neither standing alone nor the scope law proves physical realization.
+theorem declared_standing_to_all_particular_x3
+    {S P : Type} (L : TheLaw S P)
+    (Scope : (X : Type) → (X → Prop))
+    (hIntrinsic : EmbeddingIndependent Scope)
+    (hDeclared : Scope P L.witness)
+    (hRecognize : ∀ p : P, Scope P p → L.qg.owed p) :
+    ∀ s t, L.qg.physicalStep s t → ∀ p : P,
+      OriginalX3 L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced s t p := by
+  have hAll : ∀ p : P, Scope P p :=
+    one_anchor_implies_universal Scope hIntrinsic L.witness hDeclared P
+  exact fun s t ht p => the_law_all_six L s t ht p (hRecognize p (hAll p))
+
+#print axioms declared_intrinsic_standing
+#print axioms something_is_to_universal_standing
+#print axioms declared_good_to_no_needless_loss
+#print axioms declared_standing_to_all_particular_x3
 
 end PhysicalBridges.GKoruGodModusPonens
