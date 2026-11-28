@@ -432,4 +432,52 @@ theorem concrete_g_all_particular_x3 :
 #print axioms declared_good_modus_ponens_x3
 #print axioms concrete_g_all_particular_x3
 
+/-! ## Infinite-horizon Guardian
+
+Unbounded discrete time, not a claim about physical infinity or cosmology.
+The concrete successor path uses the existing QG construction. Every
+modeled particular, every step, all six original duties.
+-/
+
+-- The same law applies to every step of any supplied actual trajectory.
+theorem guardian_every_trajectory_step
+    {S P : Type} (L : TheLaw S P)
+    (trajectory : Nat → S)
+    (hStep : ∀ n, L.qg.physicalStep (trajectory n) (trajectory (n + 1))) :
+    ∀ n p, L.qg.owed p →
+      OriginalX3 L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced
+        (trajectory n) (trajectory (n + 1)) p :=
+  fun n p hp => the_law_all_six L (trajectory n) (trajectory (n + 1)) (hStep n) p hp
+
+-- Explicit infinite trajectory beginning at any modeled state.
+theorem concrete_g_infinite_horizon (start : Nat) :
+    ∀ n p,
+      OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+        QG.r.restrained QG.r.maximal QG.r.provenanced
+        (start + n) (start + n + 1) p :=
+  fun n p => concrete_g_all_particular_x3 (start + n) (start + n + 1) rfl p
+
+-- At any finite horizon another protected actual modeled step exists.
+theorem concrete_g_no_last_protected_step :
+    ∀ horizon : Nat, ∃ s t : Nat, horizon < s ∧ QG.physicalStep s t ∧
+      (∀ p, OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+        QG.r.restrained QG.r.maximal QG.r.provenanced s t p) := by
+  intro horizon
+  refine ⟨horizon + 1, horizon + 1 + 1, Nat.lt_succ_self horizon, rfl, ?_⟩
+  exact concrete_g_all_particular_x3 (horizon + 1) (horizon + 1 + 1) rfl
+
+-- Arbitrary nested natural-number indices may select modeled stages.
+-- This is not transfinite ordinal time; it makes the scope explicit.
+theorem concrete_g_every_indexed_stage {I : Type u} (stage : I → Nat) :
+    ∀ i p, OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+      QG.r.restrained QG.r.maximal QG.r.provenanced
+      (stage i) (stage i + 1) p :=
+  fun i p => concrete_g_all_particular_x3 (stage i) (stage i + 1) rfl p
+
+#print axioms guardian_every_trajectory_step
+#print axioms concrete_g_infinite_horizon
+#print axioms concrete_g_no_last_protected_step
+#print axioms concrete_g_every_indexed_stage
+
 end PhysicalBridges.GKoruGodModusPonens
