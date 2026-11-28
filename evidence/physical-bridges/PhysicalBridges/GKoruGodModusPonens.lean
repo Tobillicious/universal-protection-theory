@@ -409,4 +409,27 @@ theorem declared_standing_to_all_particular_x3
 #print axioms declared_good_to_no_needless_loss
 #print axioms declared_standing_to_all_particular_x3
 
+-- Direct modus ponens from the user's declared universal standing:
+-- recognized standing implies owed, and the law supplies all six duties.
+theorem declared_good_modus_ponens_x3
+    {S P : Type} (L : TheLaw S P)
+    (Standing : P → Prop)
+    (hDeclared : ∀ p, Standing p)
+    (hRecognize : ∀ p, Standing p → L.qg.owed p) :
+    ∀ s t, L.qg.physicalStep s t → ∀ p : P,
+      OriginalX3 L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced s t p :=
+  fun s t ht p => the_law_all_six L s t ht p (hRecognize p (hDeclared p))
+
+-- In the constructed model, every particular is owed by definition of QG.
+-- This discharges recognition in that model, not in actual spacetime.
+theorem concrete_g_all_particular_x3 :
+    ∀ s t, QG.physicalStep s t → ∀ p,
+      OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+        QG.r.restrained QG.r.maximal QG.r.provenanced s t p :=
+  fun s t ht p => g_modus_ponens_x3 s t ht p (show QG.owed p from True.intro)
+
+#print axioms declared_good_modus_ponens_x3
+#print axioms concrete_g_all_particular_x3
+
 end PhysicalBridges.GKoruGodModusPonens
