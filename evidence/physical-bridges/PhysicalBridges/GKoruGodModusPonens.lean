@@ -1,4 +1,5 @@
-import PhysicalBridges.G3TheLaw
+import PhysicalBridges.G3QGConstruction
+import PhysicalBridges.G3GeodesicBridge
 
 /-!
 # G Koru God — four-step modus ponens
@@ -98,5 +99,76 @@ theorem four_step_capstone {S P : Type} (L : TheLaw S P)
 #print axioms god_is_good_modus_ponens_x3
 #print axioms existence_alone_not_x3
 #print axioms four_step_capstone
+
+-- 5. Gravity route: use the existing causal-successor model of spacetime.
+-- Its completeness is not the full differential-geometric GR condition.
+open PhysicalBridges.G3GeodesicBridge
+open PhysicalBridges.G3QGConstruction
+
+theorem gravity_modus_ponens_continuation {S : Type}
+    (M : Spacetime S) (hGravity : GeodesicallyComplete M) :
+    ¬ HasSingularity M :=
+  completeness_excludes_singularity M hGravity
+
+theorem gravity_modus_ponens_x3 {S : Type} {P : Type v}
+    (M : Spacetime S) (owed : P → Prop)
+    (continues authorized free restrained maximal provenanced : S → S → P → Prop)
+    (hGravity : GeodesicallyComplete M)
+    (hBridge : GeodesicallyComplete M →
+      GuardianX3 M.next owed continues authorized free restrained maximal provenanced) :
+    GuardianX3 M.next owed continues authorized free restrained maximal provenanced :=
+  hBridge hGravity
+
+-- 6. G route: modus ponens with the already constructed QG witness.
+-- No fresh premise at the theorem boundary; scope is the existing Nat × Index model.
+theorem g_modus_ponens_x3 :
+    GuardianX3 QG.physicalStep QG.owed
+      QG.r.continues QG.r.authorized QG.r.free
+      QG.r.restrained QG.r.maximal QG.r.provenanced :=
+  physical_route_x3 THE_LAW_HOLDS
+
+-- The same concrete frame has a successor for every state and a genuinely
+-- owed witness, so the X3 conclusion is not merely vacuous.
+theorem g_modus_ponens_nonvacuous :
+    ∀ s, ∃ t, QG.physicalStep s t ∧
+      ∃ p, QG.owed p ∧
+        OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+          QG.r.restrained QG.r.maximal QG.r.provenanced s t p := by
+  intro s
+  obtain ⟨t, ht⟩ := QG_eternal s
+  exact ⟨t, ht, the_law_nonvacuous THE_LAW_HOLDS s t ht⟩
+
+-- God and gravity can be stated as alternative sufficient premises on
+-- exactly the same modeled frame; the existing law provides a third route.
+-- This theorem does not infer either premise from the other.
+theorem three_routes_modus_ponens {S P : Type} (L : TheLaw S P)
+    (GodIsGood : Prop)
+    (hGodBridge : GodIsGood →
+      GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced)
+    (hGravityBridge :
+      GeodesicallyComplete (⟨L.qg.physicalStep⟩ : Spacetime S) →
+      GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) :
+    (GodIsGood →
+      GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) ∧
+    (GeodesicallyComplete (⟨L.qg.physicalStep⟩ : Spacetime S) →
+      GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) ∧
+    GuardianX3 L.qg.physicalStep L.qg.owed
+      L.qg.r.continues L.qg.r.authorized L.qg.r.free
+      L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced :=
+  ⟨hGodBridge, hGravityBridge, physical_route_x3 L⟩
+
+#print axioms gravity_modus_ponens_continuation
+#print axioms gravity_modus_ponens_x3
+#print axioms g_modus_ponens_x3
+#print axioms g_modus_ponens_nonvacuous
+#print axioms three_routes_modus_ponens
 
 end PhysicalBridges.GKoruGodModusPonens
