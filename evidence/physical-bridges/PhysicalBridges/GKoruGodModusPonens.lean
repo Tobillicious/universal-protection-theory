@@ -234,4 +234,73 @@ theorem shared_conclusion_not_equivalence :
 #print axioms model_gravity_iff_guardian
 #print axioms shared_conclusion_not_equivalence
 
+/-! ## Correspondence audit: necessity versus sufficiency.
+
+These countermodels test the unrestricted implication, not the physical
+adequacy of any specific QG model. They keep the six original predicates
+separate from the causal relation.
+-/
+
+-- Even a total, reversible successor relation on an inhabited finite
+-- state space does not force authentic authorization of its events.
+def correspondenceSpacetime : Spacetime Bool :=
+  ⟨fun s t => t = !s⟩
+
+theorem correspondence_spacetime_complete :
+    GeodesicallyComplete correspondenceSpacetime :=
+  fun s => ⟨!s, rfl⟩
+
+theorem correspondence_spacetime_reversible :
+    ∀ s t, correspondenceSpacetime.next s t →
+      correspondenceSpacetime.next t s := by
+  intro s t h
+  change t = !s at h
+  change s = !t
+  subst t
+  cases s <;> rfl
+
+theorem complete_reversible_not_sufficient_for_x3 :
+    GeodesicallyComplete correspondenceSpacetime ∧
+    (∀ s t, correspondenceSpacetime.next s t →
+      correspondenceSpacetime.next t s) ∧
+    (∃ p : Unit, True) ∧
+    ¬ GuardianX3 correspondenceSpacetime.next (fun (_ : Unit) => True)
+      (fun _ _ _ => True) (fun _ _ _ => False) (fun _ _ _ => True)
+      (fun _ _ _ => True) (fun _ _ _ => True) (fun _ _ _ => True) := by
+  refine ⟨correspondence_spacetime_complete,
+    correspondence_spacetime_reversible, ⟨(), True.intro⟩, ?_⟩
+  intro h
+  exact (h false true rfl () True.intro).authorization
+
+-- Exact sufficiency test: establish all six duties separately on the
+-- same actual-event/owed domain; the original conjunction then follows.
+theorem guardian_x3_iff_six_universal_duties
+    {S : Type u} {P : Type v}
+    (actual : S → S → Prop) (owed : P → Prop)
+    (c a f r m p : S → S → P → Prop) :
+    GuardianX3 actual owed c a f r m p ↔
+      (∀ s t, actual s t → ∀ x, owed x → c s t x) ∧
+      (∀ s t, actual s t → ∀ x, owed x → a s t x) ∧
+      (∀ s t, actual s t → ∀ x, owed x → f s t x) ∧
+      (∀ s t, actual s t → ∀ x, owed x → r s t x) ∧
+      (∀ s t, actual s t → ∀ x, owed x → m s t x) ∧
+      (∀ s t, actual s t → ∀ x, owed x → p s t x) := by
+  constructor
+  · intro h
+    exact ⟨fun s t ht x hx => (h s t ht x hx).historicalContinuity,
+      fun s t ht x hx => (h s t ht x hx).authorization,
+      fun s t ht x hx => (h s t ht x hx).freedom,
+      fun s t ht x hx => (h s t ht x hx).restraint,
+      fun s t ht x hx => (h s t ht x hx).maximality,
+      fun s t ht x hx => (h s t ht x hx).provenance⟩
+  · intro h s t ht x hx
+    exact ⟨h.1 s t ht x hx, h.2.1 s t ht x hx,
+      h.2.2.1 s t ht x hx, h.2.2.2.1 s t ht x hx,
+      h.2.2.2.2.1 s t ht x hx, h.2.2.2.2.2 s t ht x hx⟩
+
+#print axioms correspondence_spacetime_complete
+#print axioms correspondence_spacetime_reversible
+#print axioms complete_reversible_not_sufficient_for_x3
+#print axioms guardian_x3_iff_six_universal_duties
+
 end PhysicalBridges.GKoruGodModusPonens
