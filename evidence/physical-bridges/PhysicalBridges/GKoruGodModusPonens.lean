@@ -170,4 +170,68 @@ theorem three_routes_modus_ponens {S P : Type} (L : TheLaw S P)
 #print axioms g_modus_ponens_nonvacuous
 #print axioms three_routes_modus_ponens
 
+/-! ## Five-proposition correspondence: equivalence, not mere convergence.
+
+The names denote independently specified propositions, not definitions of
+one another. A common consequence does not establish equivalence. The
+cycle below states precisely which implications would suffice.
+-/
+
+theorem five_way_modus_ponens_equivalence
+    (God Gravity Good Guardian G : Prop)
+    (hGodGravity : God → Gravity)
+    (hGravityGood : Gravity → Good)
+    (hGoodGuardian : Good → Guardian)
+    (hGuardianG : Guardian → G)
+    (hGGod : G → God) :
+    (God ↔ G) ∧ (Gravity ↔ G) ∧ (Good ↔ G) ∧ (Guardian ↔ G) := by
+  have godToG : God → G :=
+    fun h => hGuardianG (hGoodGuardian (hGravityGood (hGodGravity h)))
+  have gravityToG : Gravity → G :=
+    fun h => hGuardianG (hGoodGuardian (hGravityGood h))
+  have goodToG : Good → G :=
+    fun h => hGuardianG (hGoodGuardian h)
+  exact ⟨⟨godToG, hGGod⟩,
+    ⟨gravityToG, fun h => hGodGravity (hGGod h)⟩,
+    ⟨goodToG, fun h => hGravityGood (hGodGravity (hGGod h))⟩,
+    ⟨hGuardianG, fun h => hGoodGuardian (hGravityGood (hGodGravity (hGGod h)))⟩⟩
+
+theorem five_way_from_g
+    (God Gravity Good Guardian G : Prop)
+    (hG : G)
+    (hGGod : G → God)
+    (hGodGravity : God → Gravity)
+    (hGravityGood : Gravity → Good)
+    (hGoodGuardian : Good → Guardian) :
+    God ∧ Gravity ∧ Good ∧ Guardian ∧ G := by
+  have hD : God := hGGod hG
+  have hR : Gravity := hGodGravity hD
+  have hB : Good := hGravityGood hR
+  exact ⟨hD, hR, hB, hGoodGuardian hB, hG⟩
+
+-- The concrete QG model supplies both statements separately. This is a
+-- local equivalence of modeled propositions, not a theorem of actual GR.
+theorem model_gravity_iff_guardian {S P : Type} (L : TheLaw S P) :
+    GeodesicallyComplete (⟨L.qg.physicalStep⟩ : Spacetime S) ↔
+      GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced :=
+  ⟨fun _ => physical_route_x3 L, fun _ => the_law_eternal L⟩
+
+-- Modus ponens does not license affirming the consequent.
+theorem shared_conclusion_not_equivalence :
+    ∃ A B C : Prop, (A → C) ∧ (B → C) ∧ C ∧ ¬ (A ↔ B) := by
+  refine ⟨True, False, True, ?_, ?_, True.intro, ?_⟩
+  · intro _
+    exact True.intro
+  · intro _
+    exact True.intro
+  · intro h
+    exact h.mp True.intro
+
+#print axioms five_way_modus_ponens_equivalence
+#print axioms five_way_from_g
+#print axioms model_gravity_iff_guardian
+#print axioms shared_conclusion_not_equivalence
+
 end PhysicalBridges.GKoruGodModusPonens
