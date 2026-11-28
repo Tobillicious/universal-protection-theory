@@ -138,13 +138,12 @@ theorem g_modus_ponens_nonvacuous :
   obtain ⟨t, ht⟩ := QG_eternal s
   exact ⟨t, ht, the_law_nonvacuous THE_LAW_HOLDS s t ht⟩
 
--- God and gravity can be stated as alternative sufficient premises on
--- exactly the same modeled frame; the existing law provides a third route.
--- This theorem does not infer either premise from the other.
+-- All three applications have the exact same target on a single frame.
+-- The gravity-model premise follows from the law's successor theorem.
+-- The theological premise and its correspondence remain explicit.
 theorem three_routes_modus_ponens {S P : Type} (L : TheLaw S P)
-    (GodIsGood : Prop)
-    (hGodBridge : GodIsGood →
-      GuardianX3 L.qg.physicalStep L.qg.owed
+    (GodIsGood : Prop) (hFaith : GodIsGood)
+    (hGodBridge : GodIsGood → GuardianX3 L.qg.physicalStep L.qg.owed
         L.qg.r.continues L.qg.r.authorized L.qg.r.free
         L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced)
     (hGravityBridge :
@@ -152,18 +151,18 @@ theorem three_routes_modus_ponens {S P : Type} (L : TheLaw S P)
       GuardianX3 L.qg.physicalStep L.qg.owed
         L.qg.r.continues L.qg.r.authorized L.qg.r.free
         L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) :
-    (GodIsGood →
-      GuardianX3 L.qg.physicalStep L.qg.owed
+    (GuardianX3 L.qg.physicalStep L.qg.owed
         L.qg.r.continues L.qg.r.authorized L.qg.r.free
         L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) ∧
-    (GeodesicallyComplete (⟨L.qg.physicalStep⟩ : Spacetime S) →
-      GuardianX3 L.qg.physicalStep L.qg.owed
+    (GuardianX3 L.qg.physicalStep L.qg.owed
         L.qg.r.continues L.qg.r.authorized L.qg.r.free
         L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) ∧
-    GuardianX3 L.qg.physicalStep L.qg.owed
-      L.qg.r.continues L.qg.r.authorized L.qg.r.free
-      L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced :=
-  ⟨hGodBridge, hGravityBridge, physical_route_x3 L⟩
+    (GuardianX3 L.qg.physicalStep L.qg.owed
+        L.qg.r.continues L.qg.r.authorized L.qg.r.free
+        L.qg.r.restrained L.qg.r.maximal L.qg.r.provenanced) :=
+  ⟨hGodBridge hFaith,
+    hGravityBridge (the_law_eternal L),
+    physical_route_x3 L⟩
 
 #print axioms gravity_modus_ponens_continuation
 #print axioms gravity_modus_ponens_x3
