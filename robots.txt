@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tobillicious.github.io/universal-protection-theory/sitemap.xml

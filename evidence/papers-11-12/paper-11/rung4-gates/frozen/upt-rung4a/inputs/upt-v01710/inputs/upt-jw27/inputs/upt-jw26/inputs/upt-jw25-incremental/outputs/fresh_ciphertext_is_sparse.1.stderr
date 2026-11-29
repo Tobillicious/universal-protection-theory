@@ -1,1 +1,0 @@
-AssertionError: unchanged plaintext does not imply unchanged ciphertext under fresh full-image encryption

@@ -1,1 +1,0 @@
-"""G-Mesh verification package."""
