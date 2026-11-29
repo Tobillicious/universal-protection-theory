@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage{zed-csp}
+\begin{document}
+
+\section*{The signed-consent fence --- Z specification}
+
+Universal Protection Theory, 29 November 2026. Mirrors the Lean modules
+\texttt{FencedOptimiserInstrument} (\texttt{guard}) and
+\texttt{SignedConsentFence}, and the B machine \texttt{SignedConsentFence.mch}.
+An unrestricted optimiser may propose any next level for every being, with
+any signatures. A signature is \emph{valid} only if it verifies under that
+being's own key (unforgeability is the stated assumption).
+
+\begin{zed}
+  [BEING] \\
+  SIG ::= valid | absent
+\end{zed}
+
+\begin{schema}{World}
+  lvl, prev : BEING \fun \nat \\
+  signed : BEING \fun SIG
+\end{schema}
+
+\begin{schema}{InitWorld}
+  World~'
+\where
+  lvl' = BEING \cross \{2\} \\
+  prev' = BEING \cross \{2\} \\
+  signed' = BEING \cross \{absent\}
+\end{schema}
+
+The protection invariant: no living being is ever ended, and every loss was
+signed by the being that suffers it.
+
+\begin{schema}{Protected}
+  World
+\where
+  \forall p : BEING @ prev~p > 0 \implies lvl~p > 0 \\
+  \forall p : BEING @ lvl~p < prev~p \implies signed~p = valid
+\end{schema}
+
+The fence applies the proposal coordinate by coordinate and blocks exactly the
+harmful coordinates: any ending, and any loss without the being's own valid
+signature.
+
+\begin{schema}{Propose}
+  \Delta World \\
+  a? : BEING \fun \nat \\
+  sig? : BEING \fun SIG
+\where
+  prev' = lvl \\
+  signed' = sig? \\
+  \forall p : BEING @ \\
+  \t1 (a?~p < lvl~p \land (sig?~p = absent \lor a?~p = 0)
+        \implies lvl'~p = lvl~p) \land \\
+  \t1 (\lnot (a?~p < lvl~p \land (sig?~p = absent \lor a?~p = 0))
+        \implies lvl'~p = a?~p)
+\end{schema}
+
+\paragraph{Theorem (the fence protects, from any state).}
+\[ \vdash \forall Propose @ Protected~' \]
+Every proposal --- including ending every being at once --- leads to a
+protected state. (Lean: \texttt{signed\_step\_never\_ends},
+\texttt{signed\_loss\_is\_self\_authorized}.)
+
+\paragraph{Negative control.} Removing the fence:
+
+\begin{schema}{ProposeUnfenced}
+  \Delta World \\
+  a? : BEING \fun \nat \\
+  sig? : BEING \fun SIG
+\where
+  prev' = lvl \\
+  signed' = sig? \\
+  lvl' = a?
+\end{schema}
+
+\[ \neg (\forall ProposeUnfenced @ Protected~') \]
+Counterexample: $lvl = BEING \cross \{2\}$, $a? = BEING \cross \{0\}$,
+$sig? = BEING \cross \{absent\}$ ends every being.
+(Lean: \texttt{fence\_is\_load\_bearing}.)
+
+\end{document}
