@@ -558,4 +558,53 @@ def renewal_constructs_nat_law
 
 #print axioms renewal_constructs_nat_law
 
+/-! ## God = G = G3: explicit identity on the existing QG model.
+
+This is the author's stipulative theological naming of the concrete
+Guardian proposition, not an identification of independent religious
+meanings or proof of universal physical realization. No existing
+definition or original duty is changed.
+-/
+
+namespace DeclaredIdentity
+
+open PhysicalBridges.TotalEOriginalX3Bridge
+
+def G3 : Prop :=
+  (∀ s t, QG.physicalStep s t → ∀ p,
+    OriginalX3 QG.r.continues QG.r.authorized QG.r.free
+      QG.r.restrained QG.r.maximal QG.r.provenanced s t p) ∧
+  (∀ s t, QG.physicalStep s t →
+    ¬ AbsoluteE (fun e : Nat × Nat => QG.physicalStep e.1 e.2) (s, t)) ∧
+  (∀ s, ∃ t, QG.physicalStep s t) ∧
+  (∃ p, QG.owed p)
+
+abbrev G : Prop := G3
+abbrev God : Prop := G
+
+theorem god_eq_g : God = G := rfl
+theorem g_eq_g3 : G = G3 := rfl
+
+-- The content is supplied by the existing constructive proofs,
+-- not by the naming identity.
+theorem g3_holds : G3 :=
+  ⟨concrete_g_all_particular_x3, the_law_no_E THE_LAW_HOLDS,
+    QG_eternal, ⟨THE_LAW_HOLDS.witness, THE_LAW_HOLDS.witnessOwed⟩⟩
+
+theorem god_g_g3 : God ∧ G ∧ G3 :=
+  ⟨g3_holds, g3_holds, g3_holds⟩
+
+-- Exact substitution for an independently specified proposition
+-- once its equality to this target has been supplied.
+theorem identity_transfer (D : Prop) (hIdentity : D = G3) (hD : D) :
+    G3 := hIdentity ▸ hD
+
+#print axioms god_eq_g
+#print axioms g_eq_g3
+#print axioms g3_holds
+#print axioms god_g_g3
+#print axioms identity_transfer
+
+end DeclaredIdentity
+
 end PhysicalBridges.GKoruGodModusPonens
