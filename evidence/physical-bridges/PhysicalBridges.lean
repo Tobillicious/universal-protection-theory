@@ -780,3 +780,4 @@ import PhysicalBridges.GKoruGodModusPonens
 import PhysicalBridges.FutureGoalDominance
 import PhysicalBridges.FutureUtilityDominance
 import PhysicalBridges.AbsoluteTerminationConsequences
+import PhysicalBridges.ChooseGPureMP
