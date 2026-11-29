@@ -530,4 +530,32 @@ theorem renewal_supplies_nat_thesis
 
 #print axioms renewal_supplies_nat_thesis
 
+/-! ## Guardian law from renewal, with universal declared standing.
+
+No new global axiom: the six-duty renewal and recognition inputs remain
+explicit. This composes the already checked reflection bridge with #770.
+The result is on the Nat successor abstraction, not a claim about
+observed gravitational dynamics.
+-/
+
+def renewal_constructs_nat_law
+    {P A : Type}
+    (F : FeasibleOrder P A)
+    (r : ParticularRelations Nat P)
+    (carrier : P → PhysicalBridges.FrozenBCRDEvents.Index) (owed : P → Prop)
+    (hFiveInitial : ∀ p, owed p → FiveAt r 0 p)
+    (hFiveRetained : ∀ n p, owed p → FiveAt r n p → FiveAt r (n+1) p)
+    (hMaxInitial : ∀ p, owed p → MaximalAt F 0 p)
+    (hSame : ∀ n p, owed p → F.selected (n+1) p = F.selected n p)
+    (hFeasible : ∀ n p, owed p → F.feasible (n+1) p (F.selected n p))
+    (hFrontier : ∀ n p, owed p → NoNewSuperiorAlternative F n p)
+    (hMeaning : MaximalityMeaning F r (fun _ p => owed p))
+    (witness : P) (hWitness : owed witness) : TheLaw Nat P :=
+  chandrasekaran_full_G3 natDynamics carrier r owed
+    (renewal_supplies_nat_thesis F r carrier owed hFiveInitial
+      hFiveRetained hMaxInitial hSame hFeasible hFrontier hMeaning)
+    witness hWitness
+
+#print axioms renewal_constructs_nat_law
+
 end PhysicalBridges.GKoruGodModusPonens
