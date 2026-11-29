@@ -85,4 +85,31 @@ theorem total_reversible_not_sufficient :
 #print axioms causal_cut_dominance
 #print axioms total_reversible_not_sufficient
 
+
+/-- Any achievable target under E remains achievable under G if G
+    retains the option of reaching E. No utility numbers are assumed. -/
+theorem option_preservation {S : Type} {step : S → S → Prop}
+    {g e : S} (entry : Reach step g e) (goal : S → Prop)
+    (achieved : ∃ s, Reach step e s ∧ goal s) :
+    ∃ s, Reach step g s ∧ goal s := by
+  obtain ⟨s, path, hg⟩ := achieved
+  exact ⟨s, reach_trans entry path, hg⟩
+
+/-- If confinement excludes an accessible target, retention strictly
+    improves feasibility for that target. -/
+theorem exterior_goal_advantage {S : Type} {step : S → S → Prop}
+    (inside : S → Prop) {g e : S}
+    (he : inside e)
+    (closed : ∀ s t, inside s → step s t → inside t)
+    (witness : ∃ s, Reach step g s ∧ ¬ inside s) :
+    (∃ s, Reach step g s ∧ ¬ inside s) ∧
+    ¬ (∃ s, Reach step e s ∧ ¬ inside s) := by
+  refine ⟨witness, ?_⟩
+  intro h
+  obtain ⟨s, path, hn⟩ := h
+  exact hn (closed_region_reachable inside closed he path)
+
+#print axioms option_preservation
+#print axioms exterior_goal_advantage
+
 end PhysicalBridges.RelationalAccessibilityDominance
