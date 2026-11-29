@@ -112,4 +112,22 @@ theorem exterior_goal_advantage {S : Type} {step : S → S → Prop}
 #print axioms option_preservation
 #print axioms exterior_goal_advantage
 
+/-- A single inaccessible target suffices: no explicit partition of the
+    state space into a confined region is required. Inspired by the
+    transitive unreachability argument in PR #778. -/
+theorem single_target_dominance {S : Type} {step : S → S → Prop}
+    {g e w : S} (entry : Reach step g e)
+    (available : Reach step g w) (excluded : ¬ Reach step e w) :
+    StrictDominates (Reach step g) (Reach step e) :=
+  ⟨fun _ path => reach_trans entry path, ⟨w, available, excluded⟩⟩
+
+/-- Unreachability persists after any further reachable state. -/
+theorem inaccessible_target_persists {S : Type} {step : S → S → Prop}
+    {e t w : S} (excluded : ¬ Reach step e w)
+    (later : Reach step e t) : ¬ Reach step t w :=
+  fun escape => excluded (reach_trans later escape)
+
+#print axioms single_target_dominance
+#print axioms inaccessible_target_persists
+
 end PhysicalBridges.RelationalAccessibilityDominance
