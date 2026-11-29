@@ -764,3 +764,5 @@ import PhysicalBridges.ChandrasekaranExpansion
 import PhysicalBridges.SignedConsentTheLawBridge
 import PhysicalBridges.ChandrasekaranBCRDExactJoin
 import PhysicalBridges.G3GuardianFixedPointJoin
+import PhysicalBridges.OptimiserFutility
+import PhysicalBridges.HumanQuorum
