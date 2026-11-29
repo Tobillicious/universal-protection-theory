@@ -7352,16 +7352,16 @@
     "size_bytes": 149
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.c": {
-    "sha256": "65c2baab77a8cd190c3fb36bb1b033f9dc5013bad8be8d0e0e4ac6a0a068e8b9",
-    "size_bytes": 153733
+    "sha256": "b46d10d81f197d0f9128dfb05c0c55a21a1e2244e4149471f1294f66adaa4a6b",
+    "size_bytes": 154004
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.c.hash": {
-    "sha256": "48f4ef95b4a5d7c053d3c06d9c4f490e42ec34633824f423fb97d330f60cc103",
+    "sha256": "9584a5891204bbcb561a64f4c07279ef55f6af40464ddc0e6bb7651a513c33b8",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.setup.json": {
-    "sha256": "c83aa2190b709773ea83af482ac21bce1186c28e127c7f974d0f98a15ca360f7",
-    "size_bytes": 128599
+    "sha256": "793e8f2a364fd134b5c2166714a7b5a74c523b7be2e5a16f0e9955c424eecd25",
+    "size_bytes": 128828
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges/AdversarialHolding.c": {
     "sha256": "0b86079aaa61c9302b0e1a1e7debc421a15f75f3db44115f9655893aafb62a0f",
@@ -9344,24 +9344,24 @@
     "size_bytes": 1855
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.ilean": {
-    "sha256": "47bcb58055d47a2478cbd8417b7ae0969beab936d624ed85eb2798121112cc11",
-    "size_bytes": 31204
+    "sha256": "2817cb3f5f201320013d3e1f77be1be305c3c72d85f52fee8d0169ef7bd8d8f3",
+    "size_bytes": 31255
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.ilean.hash": {
-    "sha256": "83ece86277b3d0dedbc00f51fd3554343236ba5bd1e65885ecf83fb33afbdf86",
+    "sha256": "4ff32c7f6dec9a3358e9e5448927d56b2d643c0cae0065f0e525ec7a011774d4",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.olean": {
-    "sha256": "fa3e95736b9d65a96a1a356a3d5392d2b497b9ab9e832a4c74dd3471507d77c5",
-    "size_bytes": 63264
+    "sha256": "05695422af7850c58db188a58e167c8b544c07d3f7f38c9e5daffddd6298d96f",
+    "size_bytes": 63376
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.olean.hash": {
-    "sha256": "d5a9f0294f426124d5964cf828538943537127d9cc89915901498391e368cd6d",
+    "sha256": "779acef927e3d7c03f90bef4728939f5bde7a6415a18ef2834d0f3cebe1469fb",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.trace": {
-    "sha256": "0f9cbb2ea1729502e855348f9a9fb009d86edbd234bf39931432f91fdd78dd29",
-    "size_bytes": 100568
+    "sha256": "b35193c5c4d97e62e341ee4c988c0f65067ee62866e8cf3c32b3444ffada5444",
+    "size_bytes": 100737
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges/AdversarialHolding.ilean": {
     "sha256": "4a45f3b559f380dc4ca80b7c2e4e990b4b4979c4167feef780a7e5a06b0ef595",
@@ -13228,8 +13228,8 @@
     "size_bytes": 7072
   },
   "evidence/physical-bridges/PhysicalBridges.lean": {
-    "sha256": "08f11063d6ca20d04f90e12409745e1f0dfbb40dea1f4237204d4748c268dd2b",
-    "size_bytes": 34297
+    "sha256": "c87b91f778eb6d2872052a370ff79843cf4f8dde57e00b06364de1e4f485074e",
+    "size_bytes": 34333
   },
   "evidence/physical-bridges/PhysicalBridges/AdaptiveGuardianHistories.lean": {
     "sha256": "f60a62279ef3f3046a2b90ead0df1f89c6a543120eb22fe5539d8b4a875e41cc",
@@ -14222,6 +14222,10 @@
   "evidence/physical-bridges/PhysicalBridges/GThermodynamicLaws.lean": {
     "sha256": "22455d1603bdbdfc2fbfe5d06707a98f8a902bb4f1c94f34a3abede31a1899dc",
     "size_bytes": 23626
+  },
+  "evidence/physical-bridges/PhysicalBridges/GeneralFence.lean": {
+    "sha256": "c9a824d4b0af6e6144178f7cf936459c03ae2e99ee46f251479ce6637cc9781a",
+    "size_bytes": 7679
   },
   "evidence/physical-bridges/PhysicalBridges/GuardianCreatorConditionalJoin.lean": {
     "sha256": "9b4b2c7ac5b295fff6d361583d0c88c21bd34afac63fb54029a9facc5defddd6",
@@ -16452,11 +16456,11 @@
     "size_bytes": 11830
   },
   "worm_manifest.json": {
-    "sha256": "b6a5202ebbdfcdbb130a85afc94d233c56bb0d369e61663bd7aec842aef119e0",
-    "size_bytes": 816164
+    "sha256": "eb148630a685a505036dc2a3356a7a99c90c136881c1c4e1a16c83d9fea32b70",
+    "size_bytes": 816346
   },
   "worm_manifest.sha256": {
-    "sha256": "b2769edd325de821ac44874952bf93eaee14857182fb86aa949ade142ee60c2d",
+    "sha256": "5b42682c8610b7a20b4ab2691563b25bf7eb3e7767d820838677e53a63e5a8b3",
     "size_bytes": 85
   }
 }
