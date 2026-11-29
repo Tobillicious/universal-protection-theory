@@ -13,9 +13,12 @@ the beings' world advances through the signed-consent guard on ANY optimiser
 proposal with ANY signatures.
 
 * `fusedTheLaw`: a genuine `TheLaw` on the fused dynamics. Reflection is
-  DERIVED from the fence (via `signed_physical_step_all_six`), not assumed;
-  the only premise is `Unforgeable`. Coverage comes from the clock, and
-  nontermination from both components.
+  DERIVED from the fence (via `signed_physical_step_all_six`), not assumed.
+  The premises are `Unforgeable` and complete mediation, which is built into
+  `fusedStep` (every effect on a being goes through the guard). Coverage comes
+  from the clock, and nontermination from both components. Model choices:
+  Nat levels, Bool consent, and Chandrasekaran's Hilbert space abstracted to
+  an injective map.
 * `fused_content`: all six duties for every being at every fused step, no
   absolute E, eternal continuation, and the physics never collapses.
 
@@ -121,7 +124,8 @@ def fusedBCRD (C : ChandrasekaranDynamics S)
     fused_nonterminal C SS key msg defaultSig⟩
 
 /-- **THE LAW for Chandrasekaran's physics with every effect fenced.**
-Reflection is derived from the fence; the only premise is `Unforgeable`. -/
+Reflection is derived from the fence; the premises are `Unforgeable` and
+complete mediation, built into `fusedStep`. -/
 def fusedTheLaw (n : Nat) (C : ChandrasekaranDynamics S)
     (SS : SigScheme Key Msg Sig) (key : Fin (n + 1) → Key)
     (msg : (Fin (n + 1) → Nat) → (Fin (n + 1) → Nat) → Fin (n + 1) → Msg)

@@ -17,6 +17,12 @@ Given a state space S and an evolution map U : S → S that is:
 
 then every state has a successor: ∀ s, ∃ t, step s t.
 
+Note (29 Nov review): nonterminal holds for ANY total evolution map; the
+`total` field is trivially satisfiable. Injectivity — the content of
+U†U = 1 used here — matters only for no-erasure
+(`unitarity_preserves_distinctions`). The abstraction keeps injectivity and
+drops the Hilbert-space linear structure and inner product.
+
 ## What this does NOT prove
 
 It does not prove that Chandrasekaran's actual evolution map is unitary.

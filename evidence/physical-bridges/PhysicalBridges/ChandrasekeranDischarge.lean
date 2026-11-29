@@ -26,14 +26,17 @@ paper and verifiable against:
 
 - **Coverage**: Sec. 3.6 and 4 of arXiv:2611.34924v1 — boundary-determined
   subregion amplitudes compose to cover spacetime.
-- **Reflection**: Sec. 2.2 and Fig. 6 — time-reflection gluing transfers
-  boundary structure to the density operator.
 - **Nonterminal**: Eq. 2.17a — U_M†U_M = 1 on basis states, so unitary
   evolution is injective and no state is annihilated.
+- **Reflection** is NOT supplied by Chandrasekaran's physics: time-reflection
+  gluing (Sec. 2.2, Fig. 6) is an involution, and an involution alone does not
+  transfer duties (`ChandrasekaranBCRDExactJoin.involution_without_subject_transfer_fails_reflection`;
+  `ChandrasekaranReduction.reflection_positive_iff_X3`). Reflection is supplied
+  separately: by the author's foundational thesis, by theology, or derived from
+  the signed-consent fence (`signedConsentTheLaw`, `fusedTheLaw`).
 
-When Chandrasekaran's paper passes peer review, these three properties become
-peer-reviewed physics. This module's compiled proof then discharges G₃
-unconditionally.
+Peer review of Chandrasekaran's paper would supply coverage (via his clock,
+`coverage_of_clock`) and nonterminal; reflection remains supplied separately.
 
 ## Trust boundary
 
@@ -75,7 +78,8 @@ and no event is absolute termination.
 
 The three hypotheses correspond to:
 - `h_coverage`   : Sec. 3.6, 4 — boundary-determined subregion amplitudes
-- `h_reflection` : Sec. 2.2, Fig. 6 — time-reflection preserves structure
+- `h_reflection` : NOT from Chandrasekaran — supplied by the author's thesis,
+  theology, or derived from the signed-consent fence (`fusedTheLaw`)
 - `h_nonterminal`: Eq. 2.17a — unitary evolution (U†U = 1) ⟹ nonterminal
 
 This theorem has no incomplete proofs and no custom axioms. The hypotheses are
@@ -147,7 +151,9 @@ theorem nonterminal_necessary_for_G3 {S : Type}
     ∀ s, ∃ t, physicalStep s t :=
   eternal
 
-/-- **COVERAGE AND REFLECTION ARE NECESSARY (formal contrapositive).**
+/-- **COVERAGE AND REFLECTION LOCALIZE FAILURE (contrapositive of sufficiency).**
+The theorem name below says "necessary" for historical reasons; it proves
+failure localization, not necessity.
 
 The genuine necessity proof is `physical_violation_refutes_a_named_join`
 in EverestActualWEventJoin.lean. It proves:
@@ -186,23 +192,20 @@ theorem chandrasekaran_coverage_and_reflection_necessary
 
 /-- **THE CONVERSE CHAIN.**
 
-G3 requires all three BCRD conditions:
+1. **Nonterminal** — G3 includes eternal continuation, which IS nonterminal.
+   Proof: `G3_requires_eternal`.
 
-1. **Nonterminal** — formally necessary. G3 includes eternal
-   continuation, which IS nonterminal. Proof: `G3_requires_eternal`.
+2. **Reflection** — G3 implies reflection: given a clock,
+   G3 ⟺ reflection ∧ nonterminal (`ChandrasekaranReduction.g3_iff_reflection_and_nonterminal`).
 
-2. **Coverage and reflection** — formally necessary by contrapositive.
-   `physical_violation_refutes_a_named_join` proves:
-   if X3 fails at ANY event, then ¬coverage ∨ ¬origin ∨ ¬reflection.
-   Therefore: universal X3 requires coverage ∧ origin ∧ reflection.
-   In the positive-U instance, origin is derived, leaving only
-   coverage and reflection as independent requirements.
+3. **Coverage** — NOT forced by G3. The six genuine duties and nontermination
+   can hold while coverage fails (`CoverageIndependence.x3_without_coverage`);
+   coverage holds iff the clock ticks (`CoverageIndependence.coverage_iff_clock`).
 
 Combined with the forward direction (chandrasekaran_discharge):
   BCRD → G3 (machine-checked)
-  G3 → nonterminal (extracted from TheLaw)
-  G3 → coverage ∧ reflection (formal contrapositive)
-  Therefore: G3 ⟺ BCRD-equivalent dynamics -/
+  G3 → nonterminal ∧ reflection (machine-checked)
+  coverage is independent, supplied by the clock -/
 theorem G3_requires_eternal {S P : Type} (L : TheLaw S P) :
     ∀ s, ∃ t, L.qg.physicalStep s t :=
   L.qg.nonterminal

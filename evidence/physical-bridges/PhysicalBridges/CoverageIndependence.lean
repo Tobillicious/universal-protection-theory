@@ -18,7 +18,8 @@ falsifiable duties (`FencedOptimiserInstrument.relations`).
 3. `coverage_without_x3`: with the clock running but the fence removed,
    coverage holds and the duties fail on the kill-everyone step.
 4. `coverage_independent_of_x3`: so coverage and the six duties are logically
-   independent; coverage is supplied by the clock and by nothing else.
+   independent. Given that the model tracks every physical step and the source
+   is read from the clock, coverage holds iff the clock ticks.
 -/
 
 namespace PhysicalBridges.CoverageIndependence
@@ -91,8 +92,9 @@ theorem coverage_without_x3 :
   exact fence_is_load_bearing.1 hx.1
 
 /-- **INDEPENDENCE.** Neither coverage nor the six genuine duties implies the
-other. Coverage is exactly the clock (`coverage_iff_clock`); in the
-Chandrasekaran laws it is supplied by his clock and by nothing else. -/
+other. Given the model tracks every step and the source is read from the
+clock, coverage is exactly the clock (`coverage_iff_clock`); in the
+Chandrasekaran laws it is supplied by his clock. -/
 theorem coverage_independent_of_x3 :
     (∃ (n : Nat) (step : World n → World n → Prop),
       (∀ s t p, step s t →
