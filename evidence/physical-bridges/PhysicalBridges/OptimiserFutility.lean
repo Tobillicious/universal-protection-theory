@@ -11,12 +11,14 @@ accept is about its payoff, not about ethics:
 * `harm_is_futile`: a harmful coordinate of any proposal changes nothing.
 * `harm_buys_nothing`: every outcome reachable by ANY proposal is reachable by
   a completely harmless proposal.
-* `no_objective_rewards_harm`: for EVERY objective on outcomes, whatever value
-  any proposal attains, a harmless proposal attains the same. Proposing harm
-  never gains the optimiser anything; with any cost to proposing, it is
-  strictly worse.
-* `every_optimum_is_protective`: whatever the optimiser maximises, its chosen
-  outcome keeps every living being alive and every loss consented.
+* `no_objective_rewards_harm`: for every objective on the beings' resulting
+  levels, whatever value any proposal attains, a harmless proposal attains the
+  same. Proposing harm never gains the optimiser anything on such objectives.
+* `every_optimum_is_protective`: every outcome, hence every optimum, keeps
+  every living being alive and every loss consented.
+
+Scope: objectives are functions of the resulting level vector; the fence is
+complete mediation by construction (the optimiser acts only through `guard`).
 -/
 
 namespace PhysicalBridges.OptimiserFutility

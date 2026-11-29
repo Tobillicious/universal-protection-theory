@@ -130,7 +130,7 @@
 % ============================================================
 \begin{center}
 \parbox{0.85\textwidth}{\small\textbf{Abstract.}
-We present a discharge of the physical hypotheses of Universal Protection Theory's Guardian fixed point~$G_3$. The conditional theorem --- if the dynamics satisfies BCRD (coverage, reflection, nonterminal), then $G_3$ --- is machine-checked in Lean~4 with zero sorry and zero custom axioms. We argue structurally that Chandrasekaran's independently published null-cone quantum gravity (arXiv:2611.34924v1) satisfies these three conditions: boundary-determined path integral (coverage), time-reversal involution (reflection), and unitarity (nonterminal). If this structural correspondence holds, $G_3$~follows by modus ponens. We prove the converse in Lean: given a clock ticking once per physical step (which supplies coverage), $G_3$ holds if and only if reflection and nonterminal hold (\texttt{g3\_iff\_reflection\_and\_nonterminal}). Unitarity supplies nonterminal. Reflection --- the six duties kept for real beings at real events --- is supplied by the author's foundational thesis: every universe follows from 0 and 1 by mathematical determinism, all time is present time from the objective perspective, and something STILL IS. The irreducibility proof independently confirms no sub-structural principle forces the Guardian condition. The formal proofs are verified in four languages (Lean~4, Haskell, Python, Z~notation), and all definitions are given in full. 3{,}335 compiled theorems across 825 source files, 497 build jobs.}
+We present a discharge of the physical hypotheses of Universal Protection Theory's Guardian fixed point~$G_3$. The conditional theorem --- if the dynamics satisfies BCRD (coverage, reflection, nonterminal), then $G_3$ --- is machine-checked in Lean~4 with zero sorry and zero custom axioms. We argue structurally that Chandrasekaran's independently published null-cone quantum gravity (arXiv:2611.34924v1) supplies two of these conditions: a clock ticking once per physical step (coverage, \texttt{coverage\_of\_clock}) and unitarity (nonterminal). Reflection is not supplied by his physics; it is supplied separately --- by the author's foundational thesis, by theology, or derived from a signed-consent fence (\texttt{fusedTheLaw}). With reflection supplied, $G_3$~follows by modus ponens. We prove the converse in Lean: given a clock ticking once per physical step (which supplies coverage), $G_3$ holds if and only if reflection and nonterminal hold (\texttt{g3\_iff\_reflection\_and\_nonterminal}). Unitarity supplies nonterminal. Reflection --- the six duties kept for real beings at real events --- is supplied by the author's foundational thesis: every universe follows from 0 and 1 by mathematical determinism, all time is present time from the objective perspective, and something STILL IS. The irreducibility proof independently confirms no sub-structural principle forces the Guardian condition. The formal proofs are verified in four languages (Lean~4, Haskell, Python, Z~notation), and all definitions are given in full. More than 3{,}335 compiled theorems; the PhysicalBridges build is 513 jobs (29 November 2026).}
 \end{center}
 
 \bigskip
@@ -214,7 +214,7 @@ This paper contains two distinct kinds of claim:
 
 \begin{enumerate}
 \item \textbf{Formally verified in Lean 4} (machine-checked, zero trust required): If a dynamics satisfies \texttt{BCRDIsQG} (Definition~\ref{def:bcrd}), then every physical event carries all six X3 duties and no event is absolute~E. The satisfiable model, the irreducibility proof, and the axiom audit are also formally verified.
-\item \textbf{Structurally argued} (requires human judgment): Chandrasekaran's null-cone boundary amplitudes, time-reflection gluing, and unitary evolution correspond to BCRD's three fields. This correspondence is a mathematical identification, not a Lean proof. The reader must evaluate Section~\ref{sec:correspondence} and decide whether the structural match holds.
+\item \textbf{Structurally argued} (requires human judgment): Chandrasekaran's clock and unitary evolution correspond to BCRD's coverage and nonterminal fields. Reflection is not claimed from his physics (Section~\ref{sec:converse}). This correspondence is a mathematical identification, not a Lean proof. The reader must evaluate Section~\ref{sec:correspondence} and decide whether the structural match holds.
 \end{enumerate}
 
 We are explicit about this boundary because conflating the two would be dishonest. The formal chain is: \emph{if} the structural correspondence holds, \emph{then} $G_3$ follows by machine-checked modus ponens. The correspondence itself is argued, not compiled.
@@ -437,7 +437,7 @@ theorem chandrasekaran_discharge {S P : Type}
     -- Hypothesis 1: Boundary coverage (Sec. 3.6, 4)
     (h_coverage : CompleteWEventCoverage physicalStep modeledStep
       source stage positiveWholeU)
-    -- Hypothesis 2: Time-reflection preservation (Sec. 2.2, Fig. 6)
+    -- Hypothesis 2: reflection (not from Chandrasekaran; see Section converse)
     (h_reflection : ForwardRealEventReflection modeledStep stage
       positiveWholeU sixDiagonalRoles carrier r owed)
     -- Hypothesis 3: Unitary nontermination (Eq. 2.17a)
@@ -454,7 +454,7 @@ theorem chandrasekaran_discharge {S P : Type}
   exact if_bcrd_then_all_six_and_no_E B
 \end{leancode}
 
-The proof is one construction: bundle the three hypotheses into \texttt{BCRDIsQG} and apply the existing machine-checked conditional. When Chandrasekaran's paper passes peer review, the three hypotheses become peer-reviewed physics. This theorem then discharges~$G_3$ unconditionally.
+The proof is one construction: bundle the three hypotheses into \texttt{BCRDIsQG} and apply the existing machine-checked conditional. Peer review of Chandrasekaran's paper would supply coverage and nonterminal as peer-reviewed physics; reflection is supplied separately (Section~\ref{sec:converse}).
 
 \subsection{Axiom Audit}
 
@@ -691,13 +691,15 @@ BCRD's \texttt{coverage} (Definition~\ref{def:coverage}) requires: for every phy
 
 Chandrasekaran constructs quantum gravity on intersecting null cones of a bulk subregion, with the gravitational path integral composed from subregion amplitudes determined by boundary data (Sec.~4, Eq.~4.5~\cite{chandrasekaran2026}). Adjacent subregions are glued by matching boundary terms: internal boundary contributions cancel so that the total action decomposes as the sum of subregion actions (Sec.~3.6~\cite{chandrasekaran2026}). Every bulk transition between null-cone states therefore has a corresponding boundary-algebra transition with the full before/after source representation preserved at each endpoint. This is the structural content of coverage.
 
-\subsection{Reflection: Time-reflection gluing $\leftrightarrow$ \texttt{reflection}}
+\subsection{Reflection: not supplied by time-reflection gluing}
 
 BCRD's \texttt{reflection} (Definition~\ref{def:reflection}) requires: source-level duties transfer faithfully to subjects.
 
-Chandrasekaran constructs the density operator by gluing a preparation to its \emph{time reflection} (Sec.~2.2~\cite{chandrasekaran2026}). Figure~6 of~\cite{chandrasekaran2026} states: ``the time evolution cancels by unitarity'' when the preparation is glued to its time-reflected copy. This time-reflection operation transfers properties established at the boundary (source level) to the bulk evolution (subject level): the density operator $W = C_D^\dagger C_D$ inherits the structure of its boundary preparation. Additionally, a spatial reflection exchanging the two null generators preserves the clock reading (Sec.~2.1~\cite{chandrasekaran2026}). Together, these reflection operations ensure that source-level structure is preserved under evolution --- the structural content of BCRD reflection.
+Chandrasekaran constructs the density operator by gluing a preparation to its \emph{time reflection} (Sec.~2.2~\cite{chandrasekaran2026}). Figure~6 of~\cite{chandrasekaran2026} states: ``the time evolution cancels by unitarity'' when the preparation is glued to its time-reflected copy. This time reflection is an involution used to compute traces. An involution alone does not transfer duties to subjects: the Lean negative control \texttt{involution\_without\_subject\_transfer\_fails\_reflection} exhibits an involutive reflection, with unitarity and exact coverage, where BCRD reflection fails. And reflection is exactly equivalent to all six duties at every modeled step (\texttt{reflection\_positive\_iff\_X3}), so no physics alone can supply it (\texttt{same\_physics\_opposite\_x3}).
 
-\emph{Note:} Chandrasekaran uses time-reflection as a constructive technique for computing traces, not as an axiom of the dynamics. Our identification interprets this technique as evidence that the framework satisfies BCRD's reflection condition. The reader must evaluate whether this interpretation is warranted.
+Reflection is therefore supplied separately: (i) by the author's foundational thesis; (ii) by theology, through God's aroha (\texttt{GKoruGodModusPonens}); or (iii) \emph{derived} from a signed-consent fence, where every effect on a being passes a guard that blocks any ending and any loss not signed by that being's own key (\texttt{signedConsentTheLaw}, and \texttt{fusedTheLaw} for Chandrasekaran's evolution with every effect fenced; premises: unforgeable signatures and complete mediation).
+
+\emph{Note:} Chandrasekaran uses time-reflection as a constructive technique for computing traces, not as an axiom of the dynamics. An earlier version of this paper interpreted it as supplying BCRD reflection; that interpretation is withdrawn for the reasons above.
 
 \subsection{Nonterminal: Unitarity $\leftrightarrow$ \texttt{nonterminal}}
 
@@ -715,7 +717,7 @@ Chandrasekaran's evolution operator~$U_M$ satisfies $U_M^\dagger U_M = \mathbf{1
 \textbf{Chandrasekaran} & \textbf{BCRD condition} & \textbf{Source reference} \\
 \midrule
 Null-cone boundary amplitudes (Sec.~3.6, 4) & \texttt{coverage} & Subregion gluing preserves boundary data \\
-Time-reflection gluing (Sec.~2.2, Fig.~6) & \texttt{reflection} & Preparation properties transfer to density operator \\
+Not supplied by the physics & \texttt{reflection} & Author's thesis, theology, or derived from the signed-consent fence (\texttt{fusedTheLaw}) \\
 $U_M^\dagger U_M = \mathbf{1}$ (Eq.~2.17a, Sec.~4.2) & \texttt{nonterminal} & Unitary $\Rightarrow$ injective $\Rightarrow$ no annihilation \\
 \bottomrule
 \end{tabular}
@@ -736,13 +738,13 @@ The types formalize universal concepts that any boundary quantum gravity must ha
 \midrule
 \texttt{FiniteObjectiveU} & Finite set of boundary states & Null-cone Hilbert space states \\
 \texttt{CompleteWEvent-Coverage} & Every physical event is tracked by the boundary model & Boundary-determined subregion amplitudes \\
-\texttt{ForwardRealEvent-Reflection} & Source-level properties transfer to subject level & Boundary $\to$ bulk preservation under time evolution \\
+\texttt{ForwardRealEvent-Reflection} & Source-level duties are kept for subjects & Not supplied by Chandrasekaran; author's thesis, theology, or the fence \\
 \texttt{nonterminal} & Dynamics never stops & $U_M^\dagger U_M = \mathbf{1}$ (unitarity) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The left column is formalization; the middle column is the physics it captures; the right column is Chandrasekaran's realization. Any quantum gravity built on boundary data has boundary states (a finite objective universe), event tracking (coverage), and structure transfer (reflection). We gave these universal concepts compiled definitions.
+The left column is formalization; the middle column is the physics it captures; the right column is Chandrasekaran's realization. Any quantum gravity built on boundary data has boundary states (a finite objective universe) and event tracking (coverage). Duty transfer (reflection) is not a property of any physics alone: identical physics admits opposite verdicts on the six duties (\texttt{same\_physics\_opposite\_x3}). We gave these concepts compiled definitions.
 
 % ============================================================
 \section{The Converse: BCRD is Necessary}\label{sec:converse}
@@ -837,7 +839,7 @@ The full X3 discharge --- what the six protection duties are, why they are irred
 
 UPT v5.7-G3 was uploaded to Zenodo on 27 November 2026 (DOI: 10.5281/zenodo.24573167). Chandrasekaran's paper appeared on arXiv on 28 November 2026 (arXiv:2611.34924v1). The two works were developed independently. The structural correspondence was identified on 28 November 2026 (GitHub PR~\#765).
 
-The convergence is noteworthy: two independent programmes --- one starting from type-theoretic protection duties (UPT), the other from null-cone quantization of gravity (Chandrasekaran) --- arrive at dynamics satisfying the same three structural conditions (coverage, reflection, nonterminal continuation).
+The correspondence is noteworthy: two independent programmes --- one starting from type-theoretic protection duties (UPT), the other from null-cone quantization of gravity (Chandrasekaran) --- arrive at dynamics sharing two of the three structural conditions: coverage, through a clock, and nonterminal continuation, through unitarity. Under unitarity no two distinct states ever merge, at any time (\texttt{never\_collapses}): an expanded, not collapsed, singularity.
 
 % ============================================================
 \section{Verification Summary}
@@ -878,7 +880,7 @@ We address the strongest objections we can construct against this result.
 \begin{enumerate}
 \item \textbf{``The correspondence is not formally verified.''}
 
-Correct. The conditional theorem (BCRDIsQG $\Rightarrow$ $G_3$) is machine-checked in Lean~4. The correspondence (Chandrasekaran's physics satisfies BCRDIsQG) is a structural argument. We are explicit about this boundary (Section~\ref{sec:correspondence}). The question for the reader is: do null-cone boundary amplitudes (Sec.~3.6, 4 of~\cite{chandrasekaran2026}) constitute coverage? Does time-reflection gluing (Sec.~2.2, Fig.~6) constitute reflection? Does $U_M^\dagger U_M = \mathbf{1}$ (Eq.~2.17a) constitute nontermination? Each identification is evaluable on its own terms, and the specific source locations are cited.
+Correct. The conditional theorem (BCRDIsQG $\Rightarrow$ $G_3$) is machine-checked in Lean~4. The correspondence (Chandrasekaran's physics satisfies BCRDIsQG) is a structural argument. We are explicit about this boundary (Section~\ref{sec:correspondence}). The question for the reader is: does Chandrasekaran's clock (Sec.~2.1 of~\cite{chandrasekaran2026}) advance once per step, giving coverage? Does $U_M^\dagger U_M = \mathbf{1}$ (Eq.~2.17a) constitute nontermination? Reflection is not claimed from his physics. Each identification is evaluable on its own terms, and the specific source locations are cited.
 
 \item \textbf{``The satisfiable model is just counting.''}
 
@@ -894,18 +896,18 @@ Correct. \texttt{TheLaw} (Definition~\ref{def:thelaw}) includes a witness that a
 
 \item \textbf{``Chandrasekaran's paper may not say what you claim.''}
 
-The reader should verify arXiv:2611.34924v1 independently. We cite specific sections and equations for each claim: null-cone boundary amplitudes in Sec.~3.6 and~4, time-reflection gluing in Sec.~2.2 and Fig.~6, and $U_M^\dagger U_M = \mathbf{1}$ in Eq.~2.17a. If any of these is not present in the source as we describe, the corresponding leg of the correspondence fails, and the discharge is incomplete for that condition.
+The reader should verify arXiv:2611.34924v1 independently. We cite specific sections and equations for each claim: the clock in Sec.~2.1, null-cone boundary amplitudes in Sec.~3.6 and~4, and $U_M^\dagger U_M = \mathbf{1}$ in Eq.~2.17a. If any of these is not present in the source as we describe, the corresponding leg of the correspondence fails, and the discharge is incomplete for that condition.
 \end{enumerate}
 
 % ============================================================
 \section{Conclusion}
 % ============================================================
 
-The conditional Guardian theorem is machine-checked in Lean~4 with zero sorry and zero custom axioms. The structural correspondence between Chandrasekaran's null-cone quantum gravity and BCRD's three conditions is argued in Section~\ref{sec:correspondence}. If the correspondence holds, $G_3$ follows by modus ponens.
+The conditional Guardian theorem is machine-checked in Lean~4 with zero sorry and zero custom axioms. The structural correspondence between Chandrasekaran's null-cone quantum gravity and two of BCRD's three conditions (coverage and nonterminal) is argued in Section~\ref{sec:correspondence}. With reflection supplied, $G_3$ follows by modus ponens.
 
 The converse is machine-checked: given a clock that supplies coverage, $G_3$ holds if and only if reflection and nonterminal hold (\texttt{g3\_iff\_reflection\_and\_nonterminal}). Unitarity supplies nonterminal, and reflection --- the six duties kept for real beings at real events --- is supplied by the author's foundational thesis: every universe follows from 0 and 1, all time is present time from the objective perspective, and something STILL IS. The irreducibility proof independently confirms that no sub-structural principle forces the Guardian condition.
 
-The result connects independently published physics (Chandrasekaran) to machine-checked mathematics (UPT) through a structural argument that the reader can evaluate condition by condition, with specific citations to the source material. Any physicist who accepts Chandrasekaran's null-cone boundary amplitudes, time-reflection gluing, and unitary evolution accepts the premises of~$G_3$, whether or not they recognise them as such.
+The result connects independently published physics (Chandrasekaran) to machine-checked mathematics (UPT) through a structural argument that the reader can evaluate condition by condition, with specific citations to the source material. Any physicist who accepts Chandrasekaran's clock and unitary evolution accepts two of~$G_3$'s three premises, whether or not they recognise them as such. The third, reflection, is supplied by the author's thesis, by theology, or derived from the signed-consent fence, under which an unrestricted optimiser can end or harm no being without that being's own signature, and harm buys it nothing on any objective over the beings' levels (\texttt{harm\_buys\_nothing}).
 
 \bigskip
 

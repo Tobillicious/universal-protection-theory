@@ -21,6 +21,11 @@ and `G3TheLaw.THE_LAW`.
 2. `reflective_transfer_yields_exact_reflection`: any reflective boundary transfer
    with an authentic boundary-to-subject six-duty law constructs an exact
    `ForwardRealEventReflection` term.
+   Note (29 Nov review): both "yields" terms are read off structure fields.
+   The field `boundaryTransfersDuties` IS the body of
+   `ForwardRealEventReflection`; `reflect`, `reflect_involutive` and
+   `boundaryAt` never enter the derivation. Reflection is therefore supplied
+   by that field, not derived from the involution (see item 4).
 3. `chandrasekaran_exact_law` and `chandrasekaran_exact_protection`: combine
    `ChandrasekaranUnitarity.UnitaryEvolution`, `CoverablePhysicalDynamics`,
    `ReflectiveBoundaryTransfer`, and an owed witness into `TheLaw S P`, full

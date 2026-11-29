@@ -13,6 +13,9 @@ in the `positiveWholeU` instance used by `chandrasekaran_discharge`:
    particular. The source side is true at every stage, so the reflection
    hypothesis carries the full X3 content.
 
+`reflection_positive_iff_X3` restates, for the bridge's instance, the
+repository's earlier `G3AdversarialNegativeControls.reflection_circularity_is_permanent`.
+
 Consequence: the open premise of G3 by modus ponens is exactly
 "the physical dynamics carries all six duties at every event".
 -/
