@@ -3,6 +3,7 @@ import PhysicalBridges.G3GeodesicBridge
 import PhysicalBridges.IntrinsicStandingRepair
 import PhysicalBridges.ChandrasekaranFullG3
 import PhysicalBridges.G3SixDutyRenewal
+import PhysicalBridges.G3TreeGrowth
 
 /-!
 # G Koru God — four-step modus ponens
@@ -606,5 +607,64 @@ theorem identity_transfer (D : Prop) (hIdentity : D = G3) (hD : D) :
 #print axioms identity_transfer
 
 end DeclaredIdentity
+
+/-! ## God -> Aroha -> original X3 -> TheLaw
+
+The theological proposition and love relation are independent inputs.
+The existing six-duty bundle and aroha theorem supply the composition.
+No faith or endorsement is attributed to any person without evidence.
+-/
+
+namespace ArohaCorrespondence
+
+open PhysicalBridges.G3TikangaEthicsTree
+open PhysicalBridges.G3TreeGrowth
+
+theorem god_aroha_modus_ponens_x3
+    {S P : Type}
+    (actual : S → S → Prop) (owed : P → Prop)
+    (r : ParticularRelations S P)
+    (D : Prop) (hD : D)
+    (aroha : Obligation S P)
+    (hGodLove : D → ∀ s t, actual s t →
+      ObligationSatisfied aroha owed s t)
+    (hStrong : ∀ i, Stronger aroha
+      ((originalSixBundle r.continues r.authorized r.free
+        r.restrained r.maximal r.provenanced).duty i)) :
+    GuardianX3 actual owed r.continues r.authorized r.free
+      r.restrained r.maximal r.provenanced := by
+  intro s t ht
+  exact (originalSix_iff_bundle r.continues r.authorized r.free
+    r.restrained r.maximal r.provenanced owed s t).mp
+    (aroha_implies_all
+      (originalSixBundle r.continues r.authorized r.free
+        r.restrained r.maximal r.provenanced)
+      aroha hStrong owed s t (hGodLove hD s t ht))
+
+-- Assemble the complete existing law, not just an isolated duty.
+def god_aroha_constructs_law
+    {S P : Type}
+    (C : ChandrasekaranDynamics S)
+    (carrier : P → PhysicalBridges.FrozenBCRDEvents.Index)
+    (r : ParticularRelations S P) (owed : P → Prop)
+    (D : Prop) (hD : D)
+    (aroha : Obligation S P)
+    (hGodLove : D → ∀ s t, C.step s t →
+      ObligationSatisfied aroha owed s t)
+    (hStrong : ∀ i, Stronger aroha
+      ((originalSixBundle r.continues r.authorized r.free
+        r.restrained r.maximal r.provenanced).duty i))
+    (witness : P) (hWitness : owed witness) : TheLaw S P :=
+  chandrasekaran_full_G3 C carrier r owed
+    ((reflection_positive_iff_X3 C.step C.clock carrier r owed).mpr
+      (fun s t p ht hp =>
+        god_aroha_modus_ponens_x3 C.step owed r D hD aroha
+          hGodLove hStrong s t ht p hp))
+    witness hWitness
+
+#print axioms god_aroha_modus_ponens_x3
+#print axioms god_aroha_constructs_law
+
+end ArohaCorrespondence
 
 end PhysicalBridges.GKoruGodModusPonens
