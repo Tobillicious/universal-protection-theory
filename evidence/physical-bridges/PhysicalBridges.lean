@@ -776,3 +776,8 @@ import PhysicalBridges.TheoryIsConsistent
 
 -- Four-step existential/Koru/X3/theological correspondence with explicit premises
 import PhysicalBridges.GKoruGodModusPonens
+
+import PhysicalBridges.FutureGoalDominance
+import PhysicalBridges.FutureUtilityDominance
+import PhysicalBridges.AbsoluteTerminationConsequences
+import PhysicalBridges.ChooseGPureMP
