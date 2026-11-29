@@ -772,6 +772,7 @@ import PhysicalBridges.FaithAndFence
 import PhysicalBridges.GuardianProtector
 import PhysicalBridges.GeneralFence
 import PhysicalBridges.FenceRobustness
+import PhysicalBridges.TheoryIsConsistent
 
 -- Four-step existential/Koru/X3/theological correspondence with explicit premises
 import PhysicalBridges.GKoruGodModusPonens
