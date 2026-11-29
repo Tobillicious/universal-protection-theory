@@ -768,6 +768,7 @@ import PhysicalBridges.OptimiserFutility
 import PhysicalBridges.HumanQuorum
 import PhysicalBridges.PhysicsFenceFusion
 import PhysicalBridges.CoverageIndependence
+import PhysicalBridges.FaithAndFence
 
 -- Four-step existential/Koru/X3/theological correspondence with explicit premises
 import PhysicalBridges.GKoruGodModusPonens
