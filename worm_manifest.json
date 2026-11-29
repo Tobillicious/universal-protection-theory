@@ -7352,16 +7352,16 @@
     "size_bytes": 149
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.c": {
-    "sha256": "354987601e1d7ebdf5ff326f2e31c4a4c6ba22b904437d48cefe59ee36e824f6",
-    "size_bytes": 150506
+    "sha256": "b3598d2923b661bdc007c18f915f6c07a8a760b73d02987bc882ab7377395c22",
+    "size_bytes": 151743
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.c.hash": {
-    "sha256": "680bec1297ea5e4b072fb26c660c106b07c6bec53a9e95f98434278b4df0e498",
+    "sha256": "fc729b2b061004c291dc59f44674a16c810f0a7b90a3276dda262fed77b0236b",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges.setup.json": {
-    "sha256": "b11270e70a0e1b687606b8538e564c68c9aa78087cb6f51793e6dead0b89767e",
-    "size_bytes": 125916
+    "sha256": "236ba9e5e0420dbe3ec8bf3c0bb7a269a605922d63d0796a967a80c3346da1c4",
+    "size_bytes": 126934
   },
   "evidence/physical-bridges/.lake/build/ir/PhysicalBridges/AdversarialHolding.c": {
     "sha256": "0b86079aaa61c9302b0e1a1e7debc421a15f75f3db44115f9655893aafb62a0f",
@@ -9344,24 +9344,24 @@
     "size_bytes": 1855
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.ilean": {
-    "sha256": "743b3e56f83331783683ca6f983d05eee0f8981241f72968af1d78f2070bb266",
-    "size_bytes": 30561
+    "sha256": "b82bdea7cd9ab330c64e7a9a7d760676d1b291aa148dee446d21462d7f651f1c",
+    "size_bytes": 30816
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.ilean.hash": {
-    "sha256": "223a19c196537e04fed6955960ab1f2acf99e941d350a479a51dbd6f76840c89",
+    "sha256": "3538ba1220d7645063705a39726bea66f60b9e24d629abe0191d273dd2f1a996",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.olean": {
-    "sha256": "4def463f26b2e60cf6dee9c8cf6ac085968d36e11884c924fee41d55c4426c0d",
-    "size_bytes": 61936
+    "sha256": "fdd8924f5323f89ec47404d6aa94a7402ceb39e81fd9ee17f8f1ddf47d03ec7c",
+    "size_bytes": 62440
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.olean.hash": {
-    "sha256": "afc20ef3dffe77e033150af4feb0464fb2e780cc32e9b624b769105e412344f6",
+    "sha256": "2c2fc8457d23dd74847d8c4f4dac767214ab49568eb9cf38345ea89b4ca7f536",
     "size_bytes": 16
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges.trace": {
-    "sha256": "bed64cf19e9ac0d3b8f28d6be7c378cd410bef3ab4ddb22599159eda4b8597d0",
-    "size_bytes": 98510
+    "sha256": "a22ea3849cadfde078bb7c12b4482432fc75bb377f79e72e17885bd691422daa",
+    "size_bytes": 99316
   },
   "evidence/physical-bridges/.lake/build/lib/lean/PhysicalBridges/AdversarialHolding.ilean": {
     "sha256": "4a45f3b559f380dc4ca80b7c2e4e990b4b4979c4167feef780a7e5a06b0ef595",
@@ -13228,8 +13228,8 @@
     "size_bytes": 7072
   },
   "evidence/physical-bridges/PhysicalBridges.lean": {
-    "sha256": "b0a6f414c753a07af9bfe08bf4bef0e27e56708bcf2a0066a9779fd7867d056d",
-    "size_bytes": 33735
+    "sha256": "ed3a52466dc1f8ddb12f3a9fea3ff10adfb82963d8e69cd1ca1850bf6445b1f3",
+    "size_bytes": 33930
   },
   "evidence/physical-bridges/PhysicalBridges/AdaptiveGuardianHistories.lean": {
     "sha256": "f60a62279ef3f3046a2b90ead0df1f89c6a543120eb22fe5539d8b4a875e41cc",
@@ -13555,6 +13555,14 @@
     "sha256": "351924cca61f72880253645c56795aa8ce9741e74a8ab4677f6e50c1e222f8ea",
     "size_bytes": 5235
   },
+  "evidence/physical-bridges/PhysicalBridges/ChandrasekaranBCRDExactJoin.lean": {
+    "sha256": "454e980cc51f9f24a54115104dbb3e9522652be211255cadc7fd15d162c5cc60",
+    "size_bytes": 9901
+  },
+  "evidence/physical-bridges/PhysicalBridges/ChandrasekaranExpansion.lean": {
+    "sha256": "7d7e82d92763f20d74195a2aaf2f02cf8e143355eb14c659d7dbcf0d75f171a4",
+    "size_bytes": 2303
+  },
   "evidence/physical-bridges/PhysicalBridges/ChandrasekaranFullG3.lean": {
     "sha256": "8e1eb9a30c1173cd04dc9392143ed0f292bbff976f771bcf5eb74fe9e11f5e29",
     "size_bytes": 4970
@@ -13826,6 +13834,10 @@
   "evidence/physical-bridges/PhysicalBridges/G3GoodAndEvil.lean": {
     "sha256": "6dbb6fbcf8a142b72cfcc4e4d5107723f02ced057515389cbcb2eb4e465167d6",
     "size_bytes": 12649
+  },
+  "evidence/physical-bridges/PhysicalBridges/G3GuardianFixedPointJoin.lean": {
+    "sha256": "09d88ab86eed0eb970406d65b682d1dc9917dc051b2c7603d795ba96a4e5713e",
+    "size_bytes": 20523
   },
   "evidence/physical-bridges/PhysicalBridges/G3Heaven.lean": {
     "sha256": "38139cc46d530bb86d3cde32a3469ee1efc837d30b0ef8d4b59bafff728214ae",
@@ -15135,6 +15147,10 @@
     "sha256": "b2442beae11c43ab066b0de6229fb8d30f921fa88d5ec46a4bb819a216af1afe",
     "size_bytes": 4874
   },
+  "evidence/physical-bridges/PhysicalBridges/SignedConsentTheLawBridge.lean": {
+    "sha256": "0f56e2612bccf4a15b388a5cbc17165c0f9ca6a72acfff7ac7e68d63ef6b7cb7",
+    "size_bytes": 13551
+  },
   "evidence/physical-bridges/PhysicalBridges/SomethingIsKoruG.lean": {
     "sha256": "85f7fec70fe15dd0756eceea4c8be55c73c9ff490f6ef24f53a96677ae016a10",
     "size_bytes": 2275
@@ -16396,11 +16412,11 @@
     "size_bytes": 11830
   },
   "worm_manifest.json": {
-    "sha256": "06a1304f87a740188496248bf5020bef9cf82b13e462981f33463324612784f5",
+    "sha256": "5e1641c989e6bea5b68f01c3f9d8a2eecd0cfe386b7a98aeb9ede0d439dee656",
     "size_bytes": 813822
   },
   "worm_manifest.sha256": {
-    "sha256": "6eec0618509578d1fa1f45dc0e50bfae9285359ec6a9968aecf39e86803a8c6b",
+    "sha256": "2f5f482a90de625f5c53c6a8f9141d30ea3eb157f8ca25d0fdfb93257c37f35e",
     "size_bytes": 85
   }
 }

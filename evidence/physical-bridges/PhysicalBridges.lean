@@ -760,3 +760,7 @@ import PhysicalBridges.ChandrasekeranDischarge
 import PhysicalBridges.ChandrasekaranReduction
 import PhysicalBridges.ChandrasekaranFullG3
 import PhysicalBridges.SignedConsentFence
+import PhysicalBridges.ChandrasekaranExpansion
+import PhysicalBridges.SignedConsentTheLawBridge
+import PhysicalBridges.ChandrasekaranBCRDExactJoin
+import PhysicalBridges.G3GuardianFixedPointJoin
