@@ -755,5 +755,17 @@ import PhysicalBridges.GThermodynamicLaws
 import PhysicalBridges.GGodelClosure
 import PhysicalBridges.GPhysicalBridge
 
+import PhysicalBridges.ChandrasekaranUnitarityNonterminal
+import PhysicalBridges.ChandrasekeranDischarge
+import PhysicalBridges.ChandrasekaranReduction
+import PhysicalBridges.ChandrasekaranFullG3
+import PhysicalBridges.SignedConsentFence
+import PhysicalBridges.ChandrasekaranExpansion
+import PhysicalBridges.SignedConsentTheLawBridge
+import PhysicalBridges.ChandrasekaranBCRDExactJoin
+import PhysicalBridges.G3GuardianFixedPointJoin
+import PhysicalBridges.OptimiserFutility
+import PhysicalBridges.HumanQuorum
+
 -- Four-step existential/Koru/X3/theological correspondence with explicit premises
 import PhysicalBridges.GKoruGodModusPonens
