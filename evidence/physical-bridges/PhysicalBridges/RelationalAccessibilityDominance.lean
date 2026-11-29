@@ -35,4 +35,54 @@ theorem unique_guardian_fixed_point {C : Type} (G E : C → Prop)
 #print axioms strict_accessibility_dominance
 #print axioms unique_guardian_fixed_point
 
+
+/-- Finite causal reachability, including the starting state. -/
+inductive Reach {S : Type} (step : S → S → Prop) : S → S → Prop where
+  | refl (s : S) : Reach step s s
+  | next {s t u : S} : Reach step s t → step t u → Reach step s u
+
+theorem reach_trans {S : Type} {step : S → S → Prop}
+    {a b c : S} (ab : Reach step a b) (bc : Reach step b c) :
+    Reach step a c := by
+  induction bc with
+  | refl => exact ab
+  | next _ edge ih => exact Reach.next ih edge
+
+theorem closed_region_reachable {S : Type} {step : S → S → Prop}
+    (inside : S → Prop)
+    (closed : ∀ s t, inside s → step s t → inside t)
+    {a b : S} (ha : inside a) (path : Reach step a b) : inside b := by
+  induction path with
+  | refl => exact ha
+  | next _ edge ih => exact closed _ _ ih edge
+
+/-- An available option to enter confinement, together with a forward-closed
+    confined region and an accessible exterior witness, implies strict
+    reachability dominance. The entry path need not be reversible.
+    These are conditions on the transition graph, not claims about all physics. -/
+theorem causal_cut_dominance {S : Type} (step : S → S → Prop)
+    (inside : S → Prop) (g e : S)
+    (entry : Reach step g e)
+    (he : inside e)
+    (closed : ∀ s t, inside s → step s t → inside t)
+    (outside : ∃ w, Reach step g w ∧ ¬ inside w) :
+    StrictDominates (Reach step g) (Reach step e) := by
+  refine ⟨fun _ path => reach_trans entry path, ?_⟩
+  obtain ⟨w, hw, hn⟩ := outside
+  exact ⟨w, hw, fun path => hn (closed_region_reachable inside closed he path)⟩
+
+/-- Total, even reversible, dynamics alone cannot force strict dominance. -/
+theorem total_reversible_not_sufficient :
+    ∃ step : Bool → Bool → Prop,
+      (∀ s, ∃ t, step s t) ∧
+      (∀ s t, step s t → step t s) ∧
+      ¬ StrictDominates (Reach step false) (Reach step true) := by
+  refine ⟨fun _ _ => True, fun s => ⟨s, trivial⟩, fun _ _ _ => trivial, ?_⟩
+  intro h
+  obtain ⟨w, _, hn⟩ := h.2
+  exact hn (Reach.next (Reach.refl true) trivial)
+
+#print axioms causal_cut_dominance
+#print axioms total_reversible_not_sufficient
+
 end PhysicalBridges.RelationalAccessibilityDominance
