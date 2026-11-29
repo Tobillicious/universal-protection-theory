@@ -755,3 +755,5 @@ import PhysicalBridges.GThermodynamicLaws
 import PhysicalBridges.GGodelClosure
 import PhysicalBridges.GPhysicalBridge
 
+-- Four-step existential/Koru/X3/theological correspondence with explicit premises
+import PhysicalBridges.GKoruGodModusPonens
