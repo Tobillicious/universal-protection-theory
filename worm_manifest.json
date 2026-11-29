@@ -15515,6 +15515,30 @@
     "sha256": "7cec8be1fb929a26302181e4ea2c15f0cadf65f4a43620f7ab1b525d8930040c",
     "size_bytes": 1235
   },
+  "evidence/z-prob/README.md": {
+    "sha256": "84f3e542a1f22ec017cd26158cd08315f1266b2e598ac3042abe15769eed34cf",
+    "size_bytes": 2147
+  },
+  "evidence/z-prob/SignedConsentFence-Z.tex": {
+    "sha256": "b040d93bff5bceabdb3edd93b311c763a5cfe2669d543cba70a576c1a6d19d47",
+    "size_bytes": 2409
+  },
+  "evidence/z-prob/SignedConsentFence.mch": {
+    "sha256": "6f7420ef0d455ef6372165e0ddd7827e629ad9947630ad59016923718b9881fd",
+    "size_bytes": 1277
+  },
+  "evidence/z-prob/SignedConsentFenceMutant.mch": {
+    "sha256": "c84e9c6d229486ff7319286eb9332855475c86647f26d746617548c38932c0bc",
+    "size_bytes": 709
+  },
+  "evidence/z-prob/check_fence.py": {
+    "sha256": "d6e2d26f9c7ac01e52e73c080cf025a1613517fcad131babcfe396195e282976",
+    "size_bytes": 2173
+  },
+  "evidence/z-prob/results.txt": {
+    "sha256": "0bf0e7c1ebbd862405f55b7296b5233937a1b183569680d0691e655acff02b49",
+    "size_bytes": 200
+  },
   "final_push.sh": {
     "sha256": "33715d3815130cff2e67a2a91e9b5bf6df744e3d03e43e1f45d962949cf4fb98",
     "size_bytes": 717
@@ -16372,11 +16396,11 @@
     "size_bytes": 11830
   },
   "worm_manifest.json": {
-    "sha256": "5d3a4b2ece46d427190deefd4068c1d3ecf449cd9c841d0e807035376add620d",
-    "size_bytes": 812778
+    "sha256": "830f6ed81bad91ed870a13c902007e8d4a90fd939b6df6dfc47734fa0ce3bde9",
+    "size_bytes": 812912
   },
   "worm_manifest.sha256": {
-    "sha256": "daf2ce007292a6a5a5bd711418445774aa752710d647019f9485bfe171b95705",
+    "sha256": "cfbc50036ee36dfc2303d9fded22514243b0ade80fc9c70e3ade9db267e258fe",
     "size_bytes": 85
   }
 }

@@ -1,0 +1,2 @@
+fenced: reachable=225; transitions=14400; violations=0
+unfenced mutant: reachable=1024; transitions=65536; violations=31680; first violation: from (2, 2) proposal (0, 0) sigs (False, False) -> (0, 0)
