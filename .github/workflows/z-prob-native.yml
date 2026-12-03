@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/prob"
           curl --fail --location --retry 2 --max-time 120 https://stups.hhu-hosting.de/downloads/prob/tcltk/releases/1.16.0/ProB.linux64.tar.gz -o "$RUNNER_TEMP/prob.tar.gz"
-          sha256sum "$RUNNER_TEMP/prob.tar.gz"
+          echo "1d50687c872d3beb84487401edb8172c7a1cb6e42ed424187b63be545c891764  $RUNNER_TEMP/prob.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/prob.tar.gz" -C "$RUNNER_TEMP/prob"
           cli="$(find "$RUNNER_TEMP/prob" -type f -name probcli -print -quit)"
           test -n "$cli"
@@ -55,7 +55,7 @@ jobs:
       - name: Download versioned Community Z Tools
         run: |
           curl --fail --location --retry 2 --max-time 120 https://downloads.sourceforge.net/project/czt/czt/1_5_0/czt_1_5_0_bin.jar -o "$RUNNER_TEMP/czt.jar"
-          sha256sum "$RUNNER_TEMP/czt.jar"
+          echo "9167991220fd70f6414bcb091c7c5d31fe49d9d2873bef448a94ad2e1b2972f5  $RUNNER_TEMP/czt.jar" | sha256sum -c -
           java -version
       - name: Parse and typecheck Z specification
         working-directory: evidence/z-prob
