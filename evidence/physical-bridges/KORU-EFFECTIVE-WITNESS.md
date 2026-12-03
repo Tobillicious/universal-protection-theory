@@ -56,3 +56,7 @@ lake env lean PhysicalBridges/KoruEffectiveWitness.lean
 ```
 
 Fresh CI/kernel replay required. Source review alone is not verification.
+
+## Verification receipt — 4 December 2026
+
+Head `2f2b4e06384b4b0287dbd8526ae16eeef821b330`: all five workflows passed, including [520-job Lean replay](https://github.com/Tobillicious/universal-protection-theory/actions/runs/47217133646). Nine audited theorems use propext only; witnessed_merge_forbidden has no axiom dependencies. No sorryAx reported in these audits. Parent #780 has merged; this PR is retargeted to main and requires a fresh integration replay.
