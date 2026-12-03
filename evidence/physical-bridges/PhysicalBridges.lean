@@ -778,3 +778,4 @@ import PhysicalBridges.TheoryIsConsistent
 import PhysicalBridges.GKoruGodModusPonens
 import PhysicalBridges.KoruDerivedMP
 import PhysicalBridges.KoruGenesisGuardianMP
+import PhysicalBridges.KoruDiscussionCapstone
