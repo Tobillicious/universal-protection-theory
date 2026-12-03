@@ -8,6 +8,7 @@ namespace PhysicalBridges.KoruDiscussionCapstone
 open PhysicalBridges.Koru
 open PhysicalBridges.KoruDerivedMP
 open PhysicalBridges.FrozenBCRDEvents
+open PhysicalBridges.BCRDTransportedParticularMarker
 open PhysicalBridges.KoruObjectiveWholeU
 open PhysicalBridges.KoruCyclicGenesisForwardJoin
 open PhysicalBridges.KoruGenesisGuardianMP
