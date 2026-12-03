@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small KORU \textbar\ Mathematical research note}\rhead{\small December 2026}\cfoot{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\K}{\mathsf{Koru}}\newcommand{\D}{\mathsf{D}}\newcommand{\G}{\mathsf{G}}\newcommand{\Safe}{\mathsf{Safe}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Koru: Relational Distinction,\\[3pt]Non-Collapse and Invariant Continuation}\\[9pt]
+{\large Tobias Croydon McRae}\\[3pt]
+Universal Protection Theory \textbullet\ 4 December 2026\\[3pt]
+\small Mathematical preprint for independent review
+\end{center}
+\begin{abstract}
+We study an intrinsic distinction predicate on relational structures, motivated by the proposed Koru account of physical particulars. A witnessed difference of relational profiles suffices to derive the original Koru predicate; exact transport of the relation then prevents merging of distinguished nodes without assuming injectivity. The final non-merging inference is a composition of three applications of modus ponens. We further identify a right-handed, Koru-bearing sector of a specified forward-genesis model with its greatest safe nonterminal fixed predicate. Both constructions are formalized in Lean 4.35.0. We distinguish these mathematical results from the conjectured physical ontology and situate them in standard relational structure theory and coinduction.
+\end{abstract}
+\section{Motivation and provenance}
+A physical particular is not identical to a numerical projection of its properties. The Koru proposal treats the particular as a node participating jointly in the relations of one actuality, including spatial, temporal, compositional and causal relations. Its relations can evolve while its identity is retained. Equations may be evaluated sequentially, but the sequence of calculations need not correspond to the coexistence of the relations they describe. The proposal does not invalidate ordinary mathematical equality.
+
+The name emerged from the author's investigation of orientation and causal order across a modeled genesis boundary (repository PRs 291--293). The M\={a}ori koru motif evokes unfolding continuity; the formal object does not exhaust its cultural meaning. The boundary work led to the question of what must be retained for an entire particular, rather than merely a coordinate or orientation, to survive a transformation.
+
+We use the original binary Koru definition from \texttt{Koru.lean} (4 November 2026). This is a precise fragment of the broader physical proposal, not a claim that one binary relation exhausts all physical relations. The results below are elementary relational and fixed-point arguments; novelty of the broader physical interpretation is a separate question.
+\section{Intrinsic relational distinction}
+Let $P$ be a carrier type and $R:P\times P\to\mathsf{Prop}$ a relation. Define
+\begin{align*}
+\D_R(a,b)&:=\exists c\in P,\ R(a,c)\ne R(b,c),\\
+\K_R(a,b)&:=(a\ne b)\land\D_R(a,b).
+\end{align*}
+Here inequality of propositions is Lean's ordinary inequality. The relation compares outgoing profiles; it is symmetric and irreflexive, but need not be transitive. It is not a new equality primitive.
+\newpage
+\begin{theorem}[Derivation of Koru]
+For every $a,b\in P$, $\D_R(a,b)\iff\K_R(a,b)$.
+\end{theorem}
+\begin{proof}
+If $\D_R(a,b)$, choose a distinguishing witness $c$. Assuming $a=b$ gives $R(a,c)=R(b,c)$ by substitution, contradicting the witness. Hence $a\ne b$, and conjunction introduction gives $\K_R(a,b)$. Conversely, $\K_R(a,b)$ includes $\D_R(a,b)$ by definition.
+\end{proof}
+The inequality clause of the original definition is therefore logically redundant given the relational witness. No separate distinctness premise is required. This is a derivation of the predicate, not a derivation of the existence of a distinguishing relation in every inhabited structure.
+\section{Transport and non-collapse}
+Let $S:Q\times Q\to\mathsf{Prop}$ and $f:P\to Q$. Assume exact relation carriage:
+\begin{equation}\label{eq:faithful}
+\forall x,y\in P,\quad S(f(x),f(y))=R(x,y).
+\end{equation}
+In standard relational terminology this is a strong relation-preserving map (preservation and reflection), expressed here as equality of propositions. Injectivity is not part of the assumption.
+\begin{theorem}[Faithful non-merging]
+Under \eqref{eq:faithful}, the following consecutive implications hold:
+\[\D_R(a,b)\Rightarrow\D_S(f(a),f(b))\Rightarrow\K_S(f(a),f(b))\Rightarrow f(a)\ne f(b).\]
+\end{theorem}
+\begin{proof}
+If $c$ witnesses $\D_R(a,b)$, then $f(c)$ witnesses $\D_S(f(a),f(b))$ by \eqref{eq:faithful} applied to $(a,c)$ and $(b,c)$. Theorem 1 gives $\K_S(f(a),f(b))$; its first conjunct gives $f(a)\ne f(b)$.
+\end{proof}
+The final inference is three applications of modus ponens, using the previously proved implications. The exact Lean proof term is
+\begin{verbatim}
+koru_distinct v (f a) (f b)
+  (difference_to_koru v (f a) (f b)
+    (faithful_carries_difference w v f hf a b h))
+\end{verbatim}
+\begin{corollary}
+If distinct points of $P$ always have distinct outgoing relational profiles, then every map satisfying \eqref{eq:faithful} preserves distinctness of all pairs.
+\end{corollary}
+In classical logic this is injectivity. Constructively it is the distinctness-preserving formulation; equality reflection follows on a decidable carrier. The Lean theorem proves the former directly without classical choice.
+
+\textbf{Controls.} On $P=\{0,1\}$ with $R(a,b):=(a=b)$, the witness $c=1$ distinguishes $1$ from $0$. On the same carrier with $R$ constantly false, no pair has a distinguishing witness; even a constant map to another constantly false structure satisfies \eqref{eq:faithful}. Thus faithfulness without separation does not imply global injectivity. The witnessed distinction and the absence of Koru in the flat web are verified in the Lean companion.
+\newpage
+\section{Whole context and temporal evolution}
+The existing source model represents a whole $U$ by six indexed operator-expression trees. Its independently specified finite transformation $W$ transports atoms and source positions. The theorem \texttt{objective\_wholes\_do\_not\_merge} proves injectivity of the whole-context evolution at every finite stage. A separate theorem, \texttt{local\_event\_projection\_gap\_persists\_at\_every\_W\_stage}, supplies two distinct whole contexts whose selected three-role event views agree at every transported stage. No decoder of that view alone can recover both wholes. These results illustrate why a selected equation or local view cannot generally stand in for the particular in its complete context.
+
+The genesis model has interior states $(e,l,o)$, with epoch $e$, local rank $0\le l\le M$, and orientation $o$. The global rank is $r=e(M+1)+l$. The boundary step $(e,M,o)\mapsto(e+1,0,o)$ increases $r$ by one, preserves $o$, and is not a reversal. Combined transitions $T_M$ perform either an interior increment or a genesis step together with the whole-context update $W$. Existing source theorems establish that every such transition preserves orientation and the original whole-context Koru existence predicate. These are facts of the specified model, not observations of a cosmological boundary.
+\section{The Guardian fixed predicate}
+For a transition relation $T$ on states and safety predicate $A$, define the monotone operator on predicates
+\[
+ F_A(X)(s):=A(s)\land(\exists t,\ T(s,t))\land\forall t\,(T(s,t)\Rightarrow X(t)).
+\]
+A predicate is postfixed if $X\subseteq F_A(X)$. The existing constructive Guardian definition is
+\[
+ \G_A(s):=\exists X\, [X\subseteq F_A(X)\land X(s)].
+\]
+It is the greatest postfixed predicate and satisfies $\G_A=F_A(\G_A)$ extensionally. This is the familiar greatest-fixed-point construction on predicates, in the tradition of Tarski \cite{tarski}. It does not imply that all fixed predicates are identical.
+
+Let $K_M$ denote the sector of combined states having valid local rank, orientation \texttt{true}, and at least one original intrinsic Koru distinction in their whole context.
+\begin{theorem}[Koru sector equals its Guardian]
+For the specified combined transition model, $K_M=\G_{K_M}=\nu F_{K_M}$, with predicate equality understood pointwise.
+\end{theorem}
+\begin{proof}
+A valid interior state has a successor: either increment local rank or take the genesis step. Both preserve rank validity, orientation and whole Koru existence. Hence $K_M\subseteq F_{K_M}(K_M)$. Greatestness gives $K_M\subseteq\G_{K_M}$; the safety conjunct of $\G_{K_M}=F_{K_M}(\G_{K_M})$ gives the reverse inclusion.
+\end{proof}
+This is an invariant condition across changing states, not a fixed physical state. The final forward inference applies the established greatestness theorem directly. The chosen safety predicate is $K_M$, not an independently established physical or ethical safety predicate.
+\newpage
+\section{Formal verification and scope}
+The repository proof artifacts are at exact commit
+\begin{center}\small\texttt{18e47bcee712c434854689a11081993b3a6ac21c}.\end{center}
+GitHub Actions run \href{https://github.com/Tobillicious/universal-protection-theory/actions/runs/47108674886}{47108674886} completed the physical-bridge workflow successfully on Lean 4.35.0, including 518 build jobs, rejection of proof placeholders, and the repository's finite countermodel and assurance checks. All five workflows reported success at this commit. The PR was open at inspection.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.53\linewidth}p{.38\linewidth}@{}}
+\toprule
+Audited result & Kernel axiom dependencies\\\midrule
+\texttt{koru\_iff\_profile\_difference} & None\\
+\texttt{no\_merge\_mp} & None\\
+\texttt{koru\_is\_witnessed} & None\\
+\texttt{koru\_postfixed} & \texttt{propext}, \texttt{Quot.sound}\\
+\texttt{koru\_to\_guardian\_mp} & \texttt{propext}, \texttt{Quot.sound}\\
+\texttt{koru\_sector\_iff\_guardian} & \texttt{propext}, \texttt{Quot.sound}\\\bottomrule
+\end{tabular}
+\end{center}
+All ten audited declarations in \texttt{KoruDerivedMP.lean} have no axiom dependencies. The Guardian join uses standard Lean axioms listed above; no new project axiom is introduced. Pure modus ponens describes the final composition, not every supporting proof.
+
+\textbf{Replay.} With Git and Elan installed, run:
+\begin{verbatim}
+git clone https://github.com/Tobillicious/universal-protection-theory.git
+cd universal-protection-theory
+git checkout 18e47bcee712c434854689a11081993b3a6ac21c
+cd evidence/physical-bridges
+lake build PhysicalBridges.KoruDerivedMP
+lake build PhysicalBridges.KoruGenesisGuardianMP
+\end{verbatim}
+The project pins the Lean version. Both modules print their theorem axiom dependencies. See the linked CI run for the full repository verification.
+\section{Questions for mathematical review}
+The first results are elementary consequences of relational separation and exact transport, not a claim of priority over familiar mathematics. The physical hypothesis is faithful representation of a particular across change and boundaries. Universal fidelity, physical genesis and the six original protection duties are not proved. The history-chain model has binary meets and joins by minimum and maximum index, but no greatest element; the general relational web need not be an order-theoretic lattice.
+
+We invite scrutiny of separation, full operator signatures, physical correspondence and counterexamples to faithful carriage. Invariant identity must be distinguished from fixed instantaneous relations.
+\begin{thebibliography}{9}\small
+\bibitem{tarski} A. Tarski, A lattice-theoretical fixpoint theorem and its applications, \emph{Pacific J. Math.} 5 (1955), 285--309. \href{https://doi.org/10.2140/pjm.1955.5.285}{doi:10.2140/pjm.1955.5.285}.
+\bibitem{source} T. C. McRae, Universal Protection Theory, \href{https://github.com/Tobillicious/universal-protection-theory/pull/780}{PR 780}, source modules and verification receipt (2026).
+\end{thebibliography}
+\end{document}
