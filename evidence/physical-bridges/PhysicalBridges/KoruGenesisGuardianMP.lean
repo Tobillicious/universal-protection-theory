@@ -10,6 +10,7 @@ namespace PhysicalBridges.KoruGenesisGuardianMP
 open PhysicalBridges.KoruCyclicGenesisForwardJoin
 open PhysicalBridges.KoruObjectiveWholeU
 open PhysicalBridges.KoruDirectorNontrivialSector
+open PhysicalBridges.KoruWActionFixedSymmetry
 open PhysicalBridges.G3GuardianFixedPointJoin
 
 abbrev B := PhysicalBridges.CyclicGenesisBoundary.localRank
