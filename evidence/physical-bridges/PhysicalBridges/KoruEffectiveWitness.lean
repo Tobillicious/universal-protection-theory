@@ -74,7 +74,8 @@ theorem scan_failure_agrees_below (r : P → P → Bool) (probe : Nat → P)
       rcases Nat.lt_or_eq_of_le hle with hlt | he
       · exact ih hprev k hlt
       · subst k
-        exact Decidable.byContradiction hd
+        by_contra hne
+        exact hd hne
 
 theorem scan_to_difference (r : P → P → Bool) (probe : Nat → P)
     (a b : P) (n k : Nat) (h : scan r probe a b n = some k) :
@@ -140,7 +141,7 @@ theorem computation_koru_iff (run : Nat → Nat → Bool) (e : Nat) :
     change false ≠ run e t at hd
     refine ⟨t, ?_⟩
     cases h : run e t with
-    | false => exact False.elim (hd h.symm)
+    | false => exact False.elim (hd (by simp [h]))
     | true => rfl
   · intro h
     obtain ⟨t, ht⟩ := h
