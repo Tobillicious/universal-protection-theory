@@ -127,3 +127,7 @@ The existing project pins its Lean toolchain in lean-toolchain. The new module i
 **Companion decision paper:** https://doi.org/10.5281/zenodo.24648061.
 
 *Preprint; not independently peer reviewed. No claim of a completed universal physical proof or a new axiom of equality.*
+
+## Addendum: direct Koru-to-Guardian join
+
+The existing combined W/genesis source gives a particularly short result. Let K be the sector of combined states with local rank at most M, right-handed orientation, and the original whole intrinsic Koru. Every such state has a successor by the interior or genesis rule. Every combined transition preserves validity, orientation and original Koru. Consequently K is postfixed under the existing StepOp with safety K. Applying guardian_greatest yields K(s) → Guardian(T,K)(s); the converse follows from guardian_postfixed. Thus K is exactly the greatest safe nonterminal fixed predicate **for this specified source model and safety predicate**. This is not a claim that all physical states satisfy K or that K alone entails the original six X3 duties. No new physical transition is introduced. See [KoruGenesisGuardianMP.lean](../../evidence/physical-bridges/PhysicalBridges/KoruGenesisGuardianMP.lean). Replay with `lake build PhysicalBridges.KoruGenesisGuardianMP` from evidence/physical-bridges. Fresh kernel replay pending.
