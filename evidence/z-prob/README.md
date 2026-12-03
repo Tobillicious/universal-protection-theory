@@ -54,3 +54,5 @@ head commit `dd265bc5b8a1adbec4ddcb62595645f1a5a1b0cb`.
 - All six workflows succeeded at the cited head. Later commits require fresh replay.
 - Download SHA-256 values were taken from this successful run and pinned in the workflow to detect drift. These are observed digests, not independently authenticated upstream checksums.
 - These results concern the finite model and its stated signature-validity assumption; they do not establish cryptographic unforgeability or enforcement in a deployed system.
+
+The checksum-pinned replay at head `0031129dc80c0b6a682ac0f35b9bfe29cccbb3de` also passed all six workflows, including both native verification jobs ([run 47219918892](https://github.com/Tobillicious/universal-protection-theory/actions/runs/47219918892)). Fresh integration replay follows the merge of #780 and #781.
