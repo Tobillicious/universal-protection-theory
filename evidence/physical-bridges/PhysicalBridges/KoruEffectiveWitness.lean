@@ -74,8 +74,8 @@ theorem scan_failure_agrees_below (r : P → P → Bool) (probe : Nat → P)
       rcases Nat.lt_or_eq_of_le hle with hlt | he
       · exact ih hprev k hlt
       · subst k
-        by_contra hne
-        exact hd hne
+        cases ha : r a (probe n) <;> cases hb : r b (probe n) <;>
+          simp_all
 
 theorem scan_to_difference (r : P → P → Bool) (probe : Nat → P)
     (a b : P) (n k : Nat) (h : scan r probe a b n = some k) :
