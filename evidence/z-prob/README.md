@@ -5,9 +5,9 @@ For Steve Reeves (University of Waikato), who asked for UPT in Z and ProB.
 
 | File | What | Status |
 |---|---|---|
-| `SignedConsentFence-Z.tex` | Z specification (`zed-csp` LaTeX): `World`, `InitWorld`, `Protected`, `Propose`, theorem `⊢ ∀ Propose • Protected′`, unfenced negative control | Written; **typecheck pending** (fuzz / CZT not installed here) |
-| `SignedConsentFence.mch` | B machine for ProB, 2 beings, levels 0..3, any proposal × any signatures | Written; **ProB replay pending** |
-| `SignedConsentFenceMutant.mch` | Same machine, fence removed | Written; ProB should report an invariant violation |
+| `SignedConsentFence-Z.tex` | Z specification (`zed-csp` LaTeX): `World`, `InitWorld`, `Protected`, `Propose`, theorem `⊢ ∀ Propose • Protected′`, unfenced negative control | Native CZT 1.5.0 typecheck passed (receipt below) |
+| `SignedConsentFence.mch` | B machine for ProB, 2 beings, levels 0..3, any proposal × any signatures | Native ProB 1.16.0 exhaustive check passed (receipt below) |
+| `SignedConsentFenceMutant.mch` | Same machine, fence removed | Native ProB detected the expected invariant violation (receipt below) |
 | `check_fence.py` | Exhaustive breadth-first check with exactly the B semantics | **Executed** — see `results.txt` |
 
 ## Executed result (`results.txt`)
@@ -42,3 +42,17 @@ model checking; the Lean theorems hold for every `n` and every level.
 The G3 chain (BCRD coverage / reflection / nonterminal → six X3 duties), the
 coinductive Guardian fixed point, and THE LAW, each as a Z specification with a
 B machine and an erasing mutant.
+
+## Native verification receipt — 4 December 2026
+
+PR #782, workflow [47219117181](https://github.com/Tobillicious/universal-protection-theory/actions/runs/47219117181),
+head commit `dd265bc5b8a1adbec4ddcb62595645f1a5a1b0cb`.
+
+- ProB 1.16.0-final: 225 initialized reachable states analyzed, 14,401 transitions including initialization; all states visited, no counterexample. The unfenced mutant triggered the expected invariant violation, with both protection predicates false.
+- CZT 1.5.0: parsing/typechecking completed with 0 warnings and errors. This is not a proof of the Z theorem.
+- Python replay matched the original results.txt.
+- All six workflows succeeded at the cited head. Later commits require fresh replay.
+- Download SHA-256 values were taken from this successful run and pinned in the workflow to detect drift. These are observed digests, not independently authenticated upstream checksums.
+- These results concern the finite model and its stated signature-validity assumption; they do not establish cryptographic unforgeability or enforcement in a deployed system.
+
+The checksum-pinned replay at head `0031129dc80c0b6a682ac0f35b9bfe29cccbb3de` also passed all six workflows, including both native verification jobs ([run 47219918892](https://github.com/Tobillicious/universal-protection-theory/actions/runs/47219918892)). Fresh integration replay follows the merge of #780 and #781.
