@@ -174,10 +174,11 @@ theorem block_product {A B : Matrix6} (ha : Block A) (hb : Block B) :
   intro i j hij
   have hz : ∀ k : Index, A i k * B k j = 0 := by
     intro k
-    by_cases hk : sector i = sector k
-    · have hkj : sector k ≠ sector j := fun e => hij (hk.trans e)
+    cases (inferInstance : Decidable (sector i = sector k)) with
+    | isTrue hk =>
+      have hkj : sector k ≠ sector j := fun e => hij (hk.trans e)
       rw [hb k j hkj, Int.mul_zero]
-    · rw [ha i k hk, Int.zero_mul]
+    | isFalse hk => rw [ha i k hk, Int.zero_mul]
   simp [mul, hz]
 
 /-- No multiplication or integer linear combination of W-free
@@ -189,7 +190,7 @@ theorem no_w_block (A : Matrix6) (h : Generated none A) : Block A := by
   | relation => unfold Block; decide
   | firstH => unfold Block; decide
   | secondH => unfold Block; decide
-  | extra hw => contradiction
+  | extra hw => cases hw
   | plus _ _ ha hb =>
       intro i j hij
       simp [add, ha i j hij, hb i j hij]
@@ -219,6 +220,7 @@ theorem w_not_generated_without_w : ¬ Generated none wUpdate := by
 #print axioms generated_trace_separates
 #print axioms phase_certificate_exact
 #print axioms phase_trace_separates
+#print axioms block_product
 #print axioms no_w_block
 #print axioms without_w_blind
 #print axioms w_not_generated_without_w
