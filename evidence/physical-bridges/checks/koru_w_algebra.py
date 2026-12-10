@@ -38,3 +38,14 @@ assert all((g*(rho_plus-rho_minus)).trace()==0 for g in [I,P,Z,H1,H2])
 assert (W*rho_plus).trace()==1 and (W*rho_minus).trace()==-1
 print("36/36 scaled matrix-unit certificates; W-free dimension 18; with W dimension 36")
 print("W distinguishes relative-phase +/- states across the disconnected sectors")
+
+# W can be used solely as evolution: the pullback of H1 supplies a
+# cross-sector bridge. Direct measurement of W is not needed algebraically.
+Q=W.T*H1*W
+phase_routes=[H1,Q,I,Q*H1,H2*Q*H1,H2]
+for i,j in product(range(6),repeat=2):
+    assert phase_routes[i]*root*phase_routes[j].T == 2*weights[i]*weights[j]*I[:,i]*I[:,j].T
+assert rank_closure([P,Z,H1,H2,Q])==36
+phase_probes=[I,P,Z,H1,H2]+[W.T*g*W for g in [P,Z,H1,H2]]
+assert Matrix.hstack(*[g.reshape(36,1) for g in phase_probes]).rank()==8
+print("36/36 with W only as evolution of H1; raw two-phase linear readouts rank 8")
