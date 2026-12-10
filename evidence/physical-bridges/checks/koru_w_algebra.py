@@ -49,3 +49,24 @@ assert rank_closure([P,Z,H1,H2,Q])==36
 phase_probes=[I,P,Z,H1,H2]+[W.T*g*W for g in [P,Z,H1,H2]]
 assert Matrix.hstack(*[g.reshape(36,1) for g in phase_probes]).rank()==8
 print("36/36 with W only as evolution of H1; raw two-phase linear readouts rank 8")
+
+# Hermitianization is a separate step: a nonsymmetric real word is
+# not itself a quantum observable. Imaginary skew words require access
+# to the complex phase of the generated algebra.
+from sympy import I as imaginary
+hermitian=[]
+for i in range(6):
+    hermitian.append(phase_routes[i]*root*phase_routes[i].T)
+for i in range(6):
+    for j in range(i+1,6):
+        C=phase_routes[i]*root*phase_routes[j].T
+        hermitian.extend([C+C.T,imaginary*(C-C.T)])
+assert all(M==M.H for M in hermitian)
+assert Matrix.hstack(*[M.reshape(36,1) for M in hermitian]).rank()==36
+p=I[:,2]+imaginary*I[:,3]
+m=I[:,2]-imaginary*I[:,3]
+rp=p*p.H/2; rm=m*m.H/2
+assert rp!=rm
+assert all((g*(rp-rm)).trace()==0 for g in phase_probes)
+assert any((g*(rp-rm)).trace()!=0 for g in hermitian)
+print("36 Hermitian certificates after complexification; imaginary-coherence blind control for raw real probes")
