@@ -169,17 +169,19 @@ def sector (i : Index) : Bool := i == 0 || i == 2 || i == 5
 def Block (A : Matrix6) : Prop :=
   ∀ i j : Index, sector i ≠ sector j → A i j = 0
 
+theorem cross_sector_split : ∀ i j k : Index, sector i ≠ sector j →
+    (sector i ≠ sector k ∨ sector k ≠ sector j) := by decide
+
 theorem block_product {A B : Matrix6} (ha : Block A) (hb : Block B) :
     Block (mul A B) := by
   intro i j hij
   have hz : ∀ k : Index, A i k * B k j = 0 := by
     intro k
-    cases (inferInstance : Decidable (sector i = sector k)) with
-    | isTrue hk =>
-      have hkj : sector k ≠ sector j := fun e => hij (hk.trans e)
-      rw [hb k j hkj, Int.mul_zero]
-    | isFalse hk => rw [ha i k hk, Int.zero_mul]
-  simp [mul, hz]
+    rcases cross_sector_split i j k hij with hk | hk
+    · rw [ha i k hk, Int.zero_mul]
+    · rw [hb k j hk, Int.mul_zero]
+  unfold mul
+  rw [hz 0, hz 1, hz 2, hz 3, hz 4, hz 5]
 
 /-- No multiplication or integer linear combination of W-free
 generators can cross the two sectors. -/
@@ -220,6 +222,7 @@ theorem w_not_generated_without_w : ¬ Generated none wUpdate := by
 #print axioms generated_trace_separates
 #print axioms phase_certificate_exact
 #print axioms phase_trace_separates
+#print axioms cross_sector_split
 #print axioms block_product
 #print axioms no_w_block
 #print axioms without_w_blind
