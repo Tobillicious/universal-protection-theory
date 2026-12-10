@@ -782,3 +782,5 @@ import PhysicalBridges.KoruDiscussionCapstone
 import PhysicalBridges.KoruEffectiveWitness
 
 import PhysicalBridges.KoruAccessibleRecovery
+
+import PhysicalBridges.KoruWTemporalRecovery
