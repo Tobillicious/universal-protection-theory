@@ -78,6 +78,7 @@ theorem readable_of_left_inverse
   intro c _
   refine ⟨fun z => w.link (decode z) c, ?_⟩
   intro a
+  change w.link (decode (obs a)) c ↔ w.link a c
   rw [h a]
 
 /-- Conversely, a witness collision rules out reading that family. -/
