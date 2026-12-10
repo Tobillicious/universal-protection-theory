@@ -786,3 +786,5 @@ import PhysicalBridges.KoruAccessibleRecovery
 import PhysicalBridges.KoruWTemporalRecovery
 
 import PhysicalBridges.KoruWGeneratedAlgebra
+
+import PhysicalBridges.KoruM3dOperationalBoundary
