@@ -106,7 +106,9 @@ readings still uniquely identify the original basis carrier. -/
 theorem any_finite_stage_history_separates (n : Nat) :
     Function.Injective (fun i : Index => basisHistory (trackedPosition i n)) := by
   intro i j h
-  exact (tracked_basis_positions_do_not_merge n) (basis_history_injective h)
+  have hp : trackedPosition i n = trackedPosition j n := basis_history_injective h
+  have hm := congrArg (markerAt (fun k : Index => k) n) hp
+  simpa only [marker_history_tracks_original_basis_position] using hm
 
 /-- Join to PR 784's accessible relational probe criterion:
 ALL original binary-web predicates on the certified source basis
