@@ -110,3 +110,29 @@ assert len(orbit(raw+[('P',P),('Z',Z)],[('H1',ad(H1)),('H2',ad(H2)),('W',conj(W,
 assert len(orbit(raw,gates))==16
 assert len(orbit(raw,gates+phase))==26
 print("MATCHING EXACT UPPER BOUNDS: combined Lie 15; combined observable 21; M3d stages 16; with phases 26")
+
+# Conditional cross-fixture repair: H1 is from M6, NOT an available
+# M3d control established by the pinned M3d fixture. If a pi/4 pulse
+# of H1 is jointly reachable, weights 1 and 2 give pi/4 and pi/2 swaps.
+T=phase_swap([(0,2)],-1);Td=phase_swap([(0,2)],1)
+for A,sign in [(T,-1),(Td,1)]:
+    A[1,1]=A[3,3]=0;A[1,3]=A[3,1]=sign*ii%p
+assert np.array_equal(mul(T,Td),I)
+# The actual source H1 has exactly these two disjoint weighted edges.
+assert H1e==Id[:,0]*Id[:,2].T+Id[:,2]*Id[:,0].T+2*(Id[:,1]*Id[:,3].T+Id[:,3]*Id[:,1].T)
+Te=edge_exact([(0,2)])
+Te[1,1]=Te[3,3]=0;Te[1,3]=Te[3,1]=-Iexact
+assert sp.simplify(Te.H*Te-Id)==sp.zeros(6)
+PL=sp.diag(1,1,0,0,0,0)
+VL=Id+(Iexact-1)*PL
+assert sp.simplify((PL*Te*VL*rho_plus*VL.H*Te.H).trace())==0
+assert sp.simplify((PL*Te*VL*rho_minus*VL.H*Te.H).trace())==1
+# Even granting only whole fixed compound F, W, phases and the extra
+# pulse (not independent C/MR stages) suffices for full linear span.
+repair_maps=[('W',conj(W,W.T)),('F',conj(F,Fd))]+phase+[('H1pulse',conj(T,Td))]
+repair=orbit(raw,repair_maps)
+assert len(repair)==36
+assert len(orbit(raw,gates+[('H1pulse',conj(T,Td))]))==21
+assert len(orbit(raw,gates+phase+[('H2',ad(H2))]))==26
+print("CONDITIONAL repair rank 36: W, fixed F, source port phases, H1 pi/4 pulse")
+print("Explicit prior blind pair now gives L-port probabilities 0 vs 1")
