@@ -784,3 +784,5 @@ import PhysicalBridges.KoruEffectiveWitness
 import PhysicalBridges.KoruAccessibleRecovery
 
 import PhysicalBridges.KoruWTemporalRecovery
+
+import PhysicalBridges.KoruWGeneratedAlgebra
