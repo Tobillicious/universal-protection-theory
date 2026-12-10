@@ -136,3 +136,7 @@ assert len(orbit(raw,gates+[('H1pulse',conj(T,Td))]))==21
 assert len(orbit(raw,gates+phase+[('H2',ad(H2))]))==26
 print("CONDITIONAL repair rank 36: W, fixed F, source port phases, H1 pi/4 pulse")
 print("Explicit prior blind pair now gives L-port probabilities 0 vs 1")
+
+max_depth=max(word.count('(') for _,word in repair.words)
+assert max_depth==4
+print("Independent observable basis found at maximum gate depth",max_depth)
