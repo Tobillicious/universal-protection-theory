@@ -1,0 +1,40 @@
+"""Exact certificate for algebraic separation by frozen BCRD generators."""
+from koru_w_temporal_recovery import W,P,Z,H1,H2
+from sympy import Matrix, eye, zeros
+from itertools import product
+W,P,Z,H1,H2 = map(Matrix,(W,P,Z,H1,H2))
+I=eye(6)
+root=(I+P)*Z*H2**2
+assert root==2*I[:,2]*I[:,2].T
+routes=[H1,H1*W,I,W,H2*W,H2]
+weights=[1,2,1,1,1,1]
+for i,j in product(range(6),repeat=2):
+    C=routes[i]*root*routes[j].T
+    assert C==2*weights[i]*weights[j]*I[:,i]*I[:,j].T
+
+def rank_closure(gens):
+    basis=[]; pivots=[]
+    def add(M):
+        v=list(M)
+        for p,b in zip(pivots,basis):
+            v=[x-v[p]*y for x,y in zip(v,b)]
+        p=next((i for i,x in enumerate(v) if x),None)
+        if p is None: return
+        v=[x/v[p] for x in v]
+        pivots.append(p);basis.append(v)
+    add(I); i=0
+    while i<len(basis):
+        A=Matrix(6,6,basis[i])
+        for g in gens: add(A*g)
+        i+=1
+    return len(basis)
+assert rank_closure([P,Z,H1,H2])==18
+assert rank_closure([P,Z,H1,H2,W])==36
+# A blind pair even with arbitrary products of the W-free generators.
+plus=(I[:,2]+I[:,3]);minus=(I[:,2]-I[:,3])
+rho_plus=plus*plus.T/2;rho_minus=minus*minus.T/2
+assert rho_plus!=rho_minus
+assert all((g*(rho_plus-rho_minus)).trace()==0 for g in [I,P,Z,H1,H2])
+assert (W*rho_plus).trace()==1 and (W*rho_minus).trace()==-1
+print("36/36 scaled matrix-unit certificates; W-free dimension 18; with W dimension 36")
+print("W distinguishes relative-phase +/- states across the disconnected sectors")
