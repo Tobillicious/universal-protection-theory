@@ -140,3 +140,6 @@ print("Explicit prior blind pair now gives L-port probabilities 0 vs 1")
 max_depth=max(word.count('(') for _,word in repair.words)
 assert max_depth==4
 print("Independent observable basis found at maximum gate depth",max_depth)
+
+assert len(orbit(raw,[('W',conj(W,W.T)),('F',conj(F,Fd))]+phase))==26
+print("Without H1 pulse, whole compound F + W + phases still has rank 26")
