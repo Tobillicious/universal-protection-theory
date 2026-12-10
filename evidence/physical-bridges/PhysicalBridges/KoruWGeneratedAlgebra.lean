@@ -164,13 +164,18 @@ theorem phase_trace_separates (A B : Matrix6)
 
 /-- The invariant sectors of the W-free algebra: {L0,M0,R1} and
 {L1,M1,R0}. -/
-def sector (i : Index) : Bool := i == 0 || i == 2 || i == 5
+def sector (i : Index) : Bool := i.val == 0 || i.val == 2 || i.val == 5
 
 def Block (A : Matrix6) : Prop :=
   ∀ i j : Index, sector i ≠ sector j → A i j = 0
 
-theorem cross_sector_split : ∀ i j k : Index, sector i ≠ sector j →
-    (sector i ≠ sector k ∨ sector k ≠ sector j) := by decide
+theorem bool_cross_sector_split (a b c : Bool) :
+    a ≠ b → (a ≠ c ∨ c ≠ b) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem cross_sector_split (i j k : Index) :
+    sector i ≠ sector j → (sector i ≠ sector k ∨ sector k ≠ sector j) :=
+  bool_cross_sector_split (sector i) (sector j) (sector k)
 
 theorem block_product {A B : Matrix6} (ha : Block A) (hb : Block B) :
     Block (mul A B) := by
@@ -182,6 +187,7 @@ theorem block_product {A B : Matrix6} (ha : Block A) (hb : Block B) :
     · rw [hb k j hk, Int.mul_zero]
   unfold mul
   rw [hz 0, hz 1, hz 2, hz 3, hz 4, hz 5]
+  decide
 
 /-- No multiplication or integer linear combination of W-free
 generators can cross the two sectors. -/
