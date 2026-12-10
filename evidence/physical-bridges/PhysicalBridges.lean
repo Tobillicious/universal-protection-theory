@@ -780,3 +780,11 @@ import PhysicalBridges.KoruDerivedMP
 import PhysicalBridges.KoruGenesisGuardianMP
 import PhysicalBridges.KoruDiscussionCapstone
 import PhysicalBridges.KoruEffectiveWitness
+
+import PhysicalBridges.KoruAccessibleRecovery
+
+import PhysicalBridges.KoruWTemporalRecovery
+
+import PhysicalBridges.KoruWGeneratedAlgebra
+
+import PhysicalBridges.KoruM3dOperationalBoundary
