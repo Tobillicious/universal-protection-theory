@@ -147,6 +147,39 @@ theorem operational_collision :
       expect (pullHistory gs (portProbe p)) (density minusState) :=
   ⟨pair_distinct, all_port_histories_blind_pair⟩
 
+/-! ## Conditional cross-fixture repair
+
+H1 is sourced from M6/M7, not from the M3d permitted control inventory.
+The candidate pulse is its two disjoint weighted partial swaps at pi/4:
+weight one gives angle pi/4, weight two gives pi/2. The following
+certifies the exact unitary matrix and the readout witness; it does not
+prove that the pulse is available in an M3d episode.
+-/
+def candidatePulse : StageMatrix := fun i j =>
+  if i = j then
+    if i = 0 ∨ i = 2 then alpha else if i = 1 ∨ i = 3 then cz else co
+  else if h1 i j = 1 then beta
+  else if h1 i j = 2 then cneg imaginaryOne else cz
+
+theorem candidatePulse_unitary : ∀ i j : Index,
+    matrixProduct (adjoint candidatePulse) candidatePulse i j =
+    unitMatrix i j := by decide +kernel
+
+def repairedState (v : State) : State :=
+  matVec candidatePulse (matVec (localPhase 0) v)
+
+def leftPortProbability (v : State) : Surd :=
+  sadd (cabs2 (v 0)) (cabs2 (v 1))
+
+/-- With the additional source-crossing pulse, the formerly blind
+pair has maximally different readouts (zero versus one). -/
+theorem candidate_repair_distinguishes_pair :
+    leftPortProbability (repairedState plusState) = sz ∧
+    leftPortProbability (repairedState minusState) = so := by decide +kernel
+
+#print axioms candidatePulse_unitary
+#print axioms candidate_repair_distinguishes_pair
+
 #print axioms source_W_block
 #print axioms source_LM_block
 #print axioms source_MR_block
