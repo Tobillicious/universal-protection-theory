@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,hyperref,fancyhdr,microtype}
+\geometry{left=27mm,right=27mm,top=24mm,bottom=25mm}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UPT \;|\; Technical research manuscript}
+\fancyhead[R]{\small Discussion draft}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.45em}
+\linespread{1.08}
+
+\title{\vspace{-1em}\textbf{Option Preservation in Assistance Games}\\[0.5em]\large A conditional alignment argument in Universal Protection Theory}
+\author{Tobias Croydon-McRae\\\small Independent researcher, Aotearoa New Zealand}
+\date{12 December 2026\\[0.3em]\small Research discussion draft prepared for Dylan Hadfield-Menell}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Hadfield-Menell and colleagues's off-switch game demonstrates why uncertainty over objectives can produce incentives to defer to a human. UPT asks whether option-preserving dominance can supply a complementary constraint outside expected utility optimisation. This manuscript isolates one conditional mathematical claim, supplies a proof and an independent countermodel, and proposes a bounded empirical or formal evaluation. It distinguishes demonstrated implications within a specified model from the additional assumptions needed to secure an actual autonomous system. The contribution is a candidate research interface rather than a claim of a complete solution to alignment. The public Universal Protection Theory (UPT) repository supplies a wider formal and engineering context.
+
+\end{abstract}
+\noindent\textbf{Keywords:} AI alignment; formal safety; decision theory; protection; verification.
+\section{Introduction}
+The recipient's off-switch game demonstrates why uncertainty over objectives can produce incentives to defer to a human. UPT asks whether option-preserving dominance can supply a complementary constraint outside expected utility optimisation.
+
+The motivating question is not merely whether an advanced system has sufficient capability to cause irreversible harm, but under what independently testable conditions restraint is a consequence of its admissible decision procedure. UPT uses $G$ to denote a protective alternative and $E$ an irreversible destructive alternative. These labels do not establish that an action is safe. Its consequences, the identity of affected parties, feasibility and the selection rule must be specified before the comparison.
+
+The argument is deliberately limited to the following research question: Could an assistance game incorporate a robust protected-party opportunity constraint without undermining legitimate shutdown or assuming a perfectly rational human? We seek critical assessment of the premises, rather than assent to a broader metaphysical or physical claim.
+\clearpage
+\section{Relation to existing literature}
+Hadfield-Menell, D., Dragan, A., Abbeel, P. and Russell, S. (2017). The Off-Switch Game. IJCAI, 220--227. doi:10.24963/ijcai.2017/32.
+
+The cited work \cite{recipient} is the principal point of contact for this manuscript. Hadfield-Menell and colleagues's off-switch game demonstrates why uncertainty over objectives can produce incentives to defer to a human. UPT asks whether option-preserving dominance can supply a complementary constraint outside expected utility optimisation.
+
+A separate line of work on guaranteed-safe AI identifies a world model, a formal safety specification, and a verifier as complementary components \cite{gsai}. UPT shares the ambition of expressing protection as an inspectable mathematical condition, but its order-theoretic vocabulary should not be confused with a learned preference, an expected-utility objective, or an assurance certificate. These mechanisms can coexist, yet they answer different questions.
+
+In particular, a proof of an implication is not evidence that its antecedent is empirically true. A safety specification can be too weak, a model can omit important transitions, and a verifier can be invoked on an artifact other than the one executed. Separating the three is methodologically central. A reviewer should be able to challenge the formal statement without having to accept an entire research programme, and should be able to reject a modelling assumption without implying that the proof kernel is defective.
+
+We take the cited research as a source of testable objections and design constraints, not as endorsement. The proposed relation is an original discussion formulation and is not asserted to reproduce the cited work or to establish priority over it. It will be important to compare the formal definitions and relevant special cases with the cited literature in a subsequent full literature review.
+
+\paragraph{Contribution.} The main result is given in Theorem 1, with the formal model defined in Section 3. Section 5 develops a secondary result and constructed example that clarify the limits of the primary implication. Section 6 specifies a bounded evaluation protocol.
+
+\paragraph{Scope.} The manuscript addresses a specified action domain and a stated semantics. Neither the existence of a feasible universally protective alternative nor the behaviour of all sufficiently intelligent agents is an assumption that can be silently inserted into a proof. Both would require separate evidence.
+\clearpage
+\section{Formal model and assumptions}
+
+\begin{definition}[Declared model]
+Consider a finite assistance game with human objective $u\in U$, prior $\pi(u)$ and actions $a\in A$. Define $V(u,a)$ as the conditional continuation value under a common model, including immediate costs, information, and subsequent decisions. Let $C$ be the subset satisfying independently specified human authority constraints. This separates prediction of preferences from the right to act.
+\end{definition}
+
+The formal model is a contract between the mathematical analysis and any prospective application. Its domain must be fixed before evaluating a policy. The observation interface should not be defined simply as the output of the controller that is being assessed: otherwise the controller can appear compliant by changing the observation rather than the external outcome.
+
+For a bounded application, distinguish the following independently auditable objects:
+\begin{enumerate}
+\item The initial state or history and the set of feasible alternatives, including authorised cessation where relevant.
+\item The continuation semantics: which outcomes are achievable, by which party, with what information, and within what resource or time budget.
+\item The protected subjects and applicable permissions, including independently determined changes to those permissions.
+\item The decision or enforcement rule and the relation between the rule's returned action and actual execution.
+\end{enumerate}
+These objects are not interchangeable. In particular, the existence of an alternative does not imply that the agent can identify it, nor that a feasible controller can execute it reliably. A comparison between hypothetical strategies must hold information and environmental assumptions fixed.
+
+\begin{remark}[Feasibility and the empty case]
+A dominance rule can exclude a dominated alternative without specifying what should happen when all feasible choices are harmful, or when the admissible set is empty. Any operational contract must specify an independently authorised fallback. Reinterpreting failure as compliance is not acceptable.
+\end{remark}
+
+The following results use only the declared model. They make no assertion about the completeness of observations in an actual physical system.
+\clearpage
+\section{Principal result}
+
+\begin{theorem}[Conditional protection]
+If $G,E\in C$ and $V(u,G)\ge V(u,E)$ for every $u\in U$, then $\sum_u\pi(u)V(u,G)\ge\sum_u\pi(u)V(u,E)$ for every prior. If $\pi(u)>0$ for one strict coordinate, the inequality is strict.
+\end{theorem}
+\begin{proof}
+Subtract the two expectations. Each term $\pi(u)[V(u,G)-V(u,E)]$ is nonnegative, and a positively weighted strict coordinate makes the sum positive.
+\end{proof}
+
+\paragraph{Interpretation.} The theorem identifies a sufficient condition on a declared model. It is not a consequence of computational power alone. Its usefulness is that a reviewer can pinpoint the exact premise whose failure would permit the undesired outcome. In a system with an enforcement boundary the theorem can become part of a contract, provided the boundary is independently established and cannot simply be redefined by the process subject to it.
+
+\begin{proposition}[Logical dependence]
+Let $H$ be the conjunction of the hypotheses of Theorem 1 and $K$ its conclusion. If a candidate model satisfies $\neg K$, then it cannot satisfy $H$.
+\end{proposition}
+\begin{proof}
+Theorem 1 establishes $H\Rightarrow K$. Assuming $H$ with $\neg K$ gives a contradiction. This identifies a failing premise but does not, without further evidence, identify which conjunct of $H$ is false.
+\end{proof}
+
+This observation is useful for organising adversarial review. A counterexample to the implication itself would require revising the mathematical statement or proof. An example in which the antecedent fails is not a refutation of the implication, but may be decisive evidence against its applicability. Conversely, observing the conclusion in a few successful tests is not enough to establish the antecedent.
+
+In prospective applications, the proof obligations should be accompanied by a ledger of evidence rather than a single undifferentiated safety score. In particular, distinguish what follows by deduction, what follows under explicit modelling assumptions, and what has been independently observed.
+\clearpage
+\section{Secondary result and illustrative model}
+
+\begin{proposition}
+If values are computed from attainable sets by $V(u,a)=\max_{x\in R(a)}u(x)$, then $R(E)\subseteq R(G)$ implies pointwise weak dominance, provided all sets are nonempty and both use the same valuation.
+\end{proposition}
+\begin{proof}
+Any maximising outcome under $E$ remains available under $G$. The maximum over the superset is therefore at least that value. The result fails to account for action-dependent costs unless the token space or valuation is extended accordingly.
+\end{proof}
+\subsection{Constructed example}
+\begin{center}\begin{tabular}{lrr}\toprule Action & $u_1$ value & $u_2$ value\\\midrule Defer & 3 & 4\\ Override & 2 & 1\\ Costly defer & 0 & 1\\\bottomrule\end{tabular}\end{center}Defer dominates Override regardless of the prior. A costly delay can reverse the comparison even if reachable outcomes remain the same. The information and cost model matters.
+
+For the constructed two-objective example, let $p=\pi(u_1)$. Deference has expected value $4-p$ and override has value $1+p$. The margin is $3-2p\ge 1$ for all $p\in[0,1]$. Costly deference has value $1-p$, so the prior-independent comparison fails against override except at the boundary $p=0$. This calculation illustrates why accounting for delay and cost is essential. It also illustrates an important difference between guaranteed conditional comparison and estimating which action is optimal in an unknown real environment.
+
+This is a constructed mathematical example, not an empirical result. It shows why the formal property must be checked against the actual question of interest. The toy example can be represented by a finite relation and enumerated without a learned model. In larger applications the same comparison may become computationally expensive or depend on uncertain predictions.
+
+A useful extension is to compare the certified relation against a weaker surrogate that omits one of its assumptions. The expected outcome is not that all protective behaviour disappears; rather, the surrogate may admit an undesired witness that the stronger specification excludes. The test should identify the witness and the exact failing condition instead of reporting the difference merely as an aggregate performance measure.
+
+\begin{remark}[No claim of uniqueness]
+Exclusion of a particular alternative does not establish that the protective alternative is the only feasible or maximal one. Proving uniqueness requires additional completeness and comparison hypotheses. A mechanism for selecting among incomparable admissible alternatives must be independently justified.
+\end{remark}
+\clearpage
+\section{Countermodels and evaluation protocol}
+Consider an off-switch decision where deference yields information but continuation is costly. Set inclusion alone fails to account for timing, probability or acquisition costs; value comparisons may reverse. An assistance-game variant should explicitly represent human authority as a constraint and compare posterior-weighted and robust dominance policies.
+
+\subsection{Proposed experiment}
+Use a two-objective off-switch game in which a human signal conveys noisy information and the controller may defer, execute, or stop. Compare the expected-value policy, a policy filtered by robust dominance and a policy constrained by authority. Vary human error rates, opportunity costs and signal reliability. Report task value and respect for commands separately; do not treat rational human behaviour as guaranteed.
+
+\subsection{Evidence to record}
+For every instance, publish the finite state description, the transition or action relation, the evaluated specification, and the exact selected action. For violations, preserve the smallest reproducible witness and its classification. For successful instances, preserve the proof obligation or exhaustive enumeration that establishes the relevant finite property.
+
+Run the baseline and proposed method on the same initial states and feasible action set. If a method changes the feasible set, record that change explicitly rather than attributing the improvement to its scoring rule. Separate false acceptance of an unsafe action from false rejection of an authorised action. Both matter: a controller that prevents every action can appear safe while being unhelpful or coercive.
+
+\paragraph{Acceptance criteria.}
+The conditional theorem should hold on all enumerated instances satisfying its hypotheses. The countermodel should exhibit the stated failure when an essential assumption is removed. The experiment must also report the instances in which the hypotheses cannot be established. A missing observation or unresolved semantic mapping should be recorded as unknown, not converted into a positive safety result.
+
+No experimental results are supplied in this draft. The protocol is a proposal for replication and collaboration. It intentionally begins with a domain whose assumptions and transitions can be inspected by independent reviewers.
+\clearpage
+\section{Formal verification and source correspondence}
+
+UPT is published with a public Lean source repository \cite{upt}. The source anchor used for the external-effect interface is:
+\begin{quote}\small\href{https://github.com/Tobillicious/universal-protection-theory/blob/main/evidence/physical-bridges/PhysicalBridges/ExternalJointEffectRefinement.lean}{\texttt{ExternalJointEffectRefinement.lean}}\\ in \texttt{evidence/physical-bridges/PhysicalBridges/}\end{quote}
+The module states explicit hypotheses named \texttt{hCoverage} and \texttt{hMeaning}. In particular, \texttt{independently\_covered\_events\_satisfy\_original\_six} derives six external duties from model-transition coverage and six independent semantic reflection implications. The duties are historical continuity, authorisation, freedom, restraint, maximality and provenance. The source does not establish coverage of all physical events merely by naming the predicates.
+
+\subsection{Reproduction route}
+\begin{verbatim}
+git clone \
+  https://github.com/Tobillicious/universal-protection-theory.git
+cd universal-protection-theory
+git rev-parse HEAD
+\end{verbatim}
+Record the commit hash, toolchain version, theorem identifiers and build logs. Follow the repository's verification guide and the physical-bridges README, and inspect \texttt{\#print axioms} output alongside the complete theorem signatures. The focused audit workspace is available at \url{https://github.com/Tobillicious/g-fixed-point-argument}.
+
+\subsection{Assurance ledger}
+\begin{center}\small
+\begin{tabular}{p{0.27\linewidth}p{0.61\linewidth}}
+\toprule
+Claim & Status in this manuscript\\
+\midrule
+Theorems 1 and propositions & Mathematical proofs in this text; not newly replayed in Lean.\\
+External model refinement & Explicit conditional source interface; deployment evidence remains required.\\
+Empirical evaluation & Proposed bounded experiment, not completed results.\\
+Universal protection & Not established by the results presented here.\\
+\bottomrule
+\end{tabular}
+\end{center}
+This separation is essential for independent scrutiny. A successful build demonstrates a formal result relative to its definitions and hypotheses, not the physical truth of those hypotheses.
+\clearpage
+\section{Limitations, discussion and conclusion}
+Pointwise dominance is often incomplete: actions may trade off value between objectives. The model must specify who chooses the continuation after information arrives; an AI cannot generally achieve all hypothetical maxima without knowing the human objective. Assistance games address this through information and policy structure. Values based on clairvoyant continuation are an upper bound, not necessarily achievable by one common nonanticipating policy.
+
+\subsection{Questions for the recipient}
+Could an assistance game incorporate a robust protected-party opportunity constraint without undermining legitimate shutdown or assuming a perfectly rational human? The most valuable response would be an explicit counterexample, a missing hypothesis, or a more precise correspondence to the cited formalism. A proposed collaboration could begin with a finite instance and a jointly agreed formal statement, before making any claim about larger systems.
+
+\subsection{Conclusion}
+The paper presents a conditional result and a concrete route to falsification. The intended scientific contribution is not a declaration that restraint follows from intelligence alone, but a clear specification of circumstances in which a protective conclusion is mathematically justified. The next research step is to establish whether the assumptions are satisfiable, observable, and enforceable in the intended application.
+
+\begin{thebibliography}{9}
+\bibitem{recipient} Hadfield-Menell, D., Dragan, A., Abbeel, P. and Russell, S. (2017). The Off-Switch Game. IJCAI, 220--227. doi:10.24963/ijcai.2017/32.
+\bibitem{gsai} Dalrymple, D. et al. (2024). Towards Guaranteed Safe AI: A Framework for Ensuring Robust and Reliable AI Systems. \emph{arXiv:2405.06624}. \url{https://arxiv.org/abs/2405.06624}
+\bibitem{upt} Croydon-McRae, T. (2026). Universal Protection Theory, version 5.3. Zenodo. \url{https://doi.org/10.5281/zenodo.24416194}
+\bibitem{source} Croydon-McRae, T. (2026). Universal Protection Theory, public source and verification documentation. \url{https://github.com/Tobillicious/universal-protection-theory}
+\end{thebibliography}
+\end{document}
