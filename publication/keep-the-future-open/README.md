@@ -69,6 +69,11 @@ Lean should print "does not depend on any axioms" seven times.
 | [`results.json`](results.json), [`results-seed7.json`](results-seed7.json) | Results of both runs |
 | [`dam.html`](dam.html) | Play the dam keeper (download and open in a browser) |
 
+## Two papers that follow on
+
+- **[The Fence](../the-fence/README.md)**: what if the AI won't follow the rule? *Off is an action too.*
+- **[When the Model Might Be Wrong](../when-the-model-is-wrong/README.md)**: what if your picture of the world has gaps? *Learn the rule, not the spot.*
+
 ## Reading the rest of the repository
 
 This folder stands on its own. It needs none of the wider Universal Protection Theory (UPT), and it doesn't prove it. If you go on to read UPT, these are the words you will meet:

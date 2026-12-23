@@ -1,0 +1,67 @@
+{
+ "seed": 7,
+ "worlds": 2000,
+ "self_test_worlds_passed": 200,
+ "dam_height_5": {
+  "power_cut_leaves_gate_shut": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "power_cut_opens_gate": [
+   3,
+   1,
+   null,
+   null
+  ]
+ },
+ "dam_height_20": {
+  "power_cut_leaves_gate_shut": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "power_cut_opens_gate": [
+   18,
+   16,
+   14,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   0,
+   null
+  ]
+ },
+ "percent_of_unlost_states_with_room_for_delay_n": {
+  "off_holds_still": [
+   100.0,
+   52.77,
+   8.61,
+   0.8,
+   0.19,
+   0.14,
+   0.14
+  ],
+  "off_drifts": [
+   11.89,
+   2.71,
+   0.1,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
