@@ -2,6 +2,8 @@
 
 **Start here if you are new to this project.** No maths needed until the end.
 
+Published on Zenodo: [doi.org/10.5281/zenodo.25548928](https://doi.org/10.5281/zenodo.25548928)
+
 ## The idea in one minute
 
 You look after a dam above a town. Holding water makes power, which is your job. Each day it rains 0, 1 or 2 levels. The town floods above level 5. You can order the gate open, but the order takes a day to work.
