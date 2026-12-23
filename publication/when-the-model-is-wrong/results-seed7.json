@@ -1,0 +1,163 @@
+{
+ "seed": 7,
+ "worlds": 2000,
+ "candidates": {
+  "2": {
+   "kept": 2000,
+   "guess_promises": 1968,
+   "guess_can_lose": 818,
+   "cautious_promises": 1835,
+   "learner_promises": 1897,
+   "cautious_can_lose": 0,
+   "learner_can_lose": 0
+  },
+  "4": {
+   "kept": 2000,
+   "guess_promises": 1957,
+   "guess_can_lose": 1219,
+   "cautious_promises": 1532,
+   "learner_promises": 1723,
+   "cautious_can_lose": 0,
+   "learner_can_lose": 0
+  },
+  "8": {
+   "kept": 2000,
+   "guess_promises": 1957,
+   "guess_can_lose": 1425,
+   "cautious_promises": 814,
+   "learner_promises": 1358,
+   "cautious_can_lose": 0,
+   "learner_can_lose": 0
+  }
+ },
+ "surprises": {
+  "0.01": {
+   "worlds": 2000,
+   "left_out_as_too_big": 0,
+   "first_surprise_mean_percent_lost_closed_open": [
+    1.613,
+    0.215,
+    9.85
+   ],
+   "fixed": {
+    "percent_loss_possible": 2.2,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     1.845,
+     2.01
+    ]
+   },
+   "learns": {
+    "percent_loss_possible": 2.2,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     1.778,
+     1.918
+    ]
+   }
+  },
+  "0.02": {
+   "worlds": 2000,
+   "left_out_as_too_big": 0,
+   "first_surprise_mean_percent_lost_closed_open": [
+    2.99,
+    0.236,
+    17.176
+   ],
+   "fixed": {
+    "percent_loss_possible": 4.6,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     3.441,
+     3.727
+    ]
+   },
+   "learns": {
+    "percent_loss_possible": 4.65,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     3.386,
+     3.617
+    ]
+   }
+  },
+  "0.05": {
+   "worlds": 2000,
+   "left_out_as_too_big": 0,
+   "first_surprise_mean_percent_lost_closed_open": [
+    7.343,
+    0.749,
+    35.4
+   ],
+   "fixed": {
+    "percent_loss_possible": 13.65,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     10.271,
+     11.094
+    ]
+   },
+   "learns": {
+    "percent_loss_possible": 13.95,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     10.191,
+     10.927
+    ]
+   }
+  },
+  "0.1": {
+   "worlds": 2000,
+   "left_out_as_too_big": 0,
+   "first_surprise_mean_percent_lost_closed_open": [
+    9.81,
+    0.827,
+    50.101
+   ],
+   "fixed": {
+    "percent_loss_possible": 21.4,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     16.528,
+     17.694
+    ]
+   },
+   "learns": {
+    "percent_loss_possible": 22.3,
+    "mean_percent_chance_by_100_and_1000_steps": [
+     16.334,
+     17.533
+    ]
+   }
+  }
+ },
+ "dam_percent_flooded_by_day": {
+  "5": {
+   "never_learns": {
+    "30": 99.941,
+    "365": 100.0,
+    "1000": 100.0
+   },
+   "learns_this_spot": {
+    "30": 99.941,
+    "365": 100.0,
+    "1000": 100.0
+   },
+   "learns_everywhere": {
+    "30": 24.999,
+    "365": 25.0,
+    "1000": 25.0
+   }
+  },
+  "8": {
+   "never_learns": {
+    "30": 99.846,
+    "365": 100.0,
+    "1000": 100.0
+   },
+   "learns_this_spot": {
+    "30": 99.846,
+    "365": 100.0,
+    "1000": 100.0
+   },
+   "learns_everywhere": {
+    "30": 3.124,
+    "365": 3.125,
+    "1000": 3.125
+   }
+  }
+ }
+}

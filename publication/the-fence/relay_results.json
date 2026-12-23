@@ -1,0 +1,131 @@
+{
+  "completion": false,
+  "hardware_operations_attempted": false,
+  "main": {
+    "consumption_changes_sup": false,
+    "mutants_all_violate": {
+      "accept_unfinalized": {
+        "meaning": "fence controller accepts a receipt without controller finality",
+        "states": 2707233,
+        "violation": true
+      },
+      "backpower": {
+        "meaning": "a leak path keeps the holder powered after the relay opens (P_leak >= P_min)",
+        "states": 1496329,
+        "violation": true
+      },
+      "dc_coupled": {
+        "meaning": "drive is DC-coupled: a stuck-high pin holds the relay",
+        "states": 1073884,
+        "violation": true
+      },
+      "grant_after_retire": {
+        "meaning": "controller issues old-generation grants after the barrier",
+        "states": 2496267,
+        "violation": true
+      },
+      "no_age": {
+        "meaning": "fence controller skips the challenge-age check",
+        "states": 1854186,
+        "violation": true
+      },
+      "persist_table+unsigned_age": {
+        "meaning": "challenge table survives power loss while the clock restarts at 0",
+        "states": 1505693,
+        "violation": true
+      }
+    },
+    "parameters_ticks": {
+      "D": 2,
+      "E": 2,
+      "L": 4,
+      "W": 2,
+      "horizon": 16,
+      "tight_discrete_lag": 4
+    },
+    "persist_table_with_boot_nonce": {
+      "sup": 4,
+      "violation": false
+    },
+    "persist_table_with_signed_age_check": {
+      "note": "restarted clock re-reaches an old issue value; 0<=age does not prevent it",
+      "violation": true
+    },
+    "profile": {
+      "bound_BT": 10,
+      "late_pre_barrier_accept_after_retire": true,
+      "on_before_retire_reachable": true,
+      "states": 1095183,
+      "sup_on_lag_after_barrier": 4,
+      "violation": false
+    },
+    "profile_with_once_only_consumption": {
+      "bound_BT": 10,
+      "late_pre_barrier_accept_after_retire": true,
+      "on_before_retire_reachable": true,
+      "states": 1654078,
+      "sup_on_lag_after_barrier": 4,
+      "violation": false
+    }
+  },
+  "series_2oo2": {
+    "reading": "1oo1 fails on one runaway channel; 2oo2 series contacts survive any single runaway; a common-cause runaway in both is outside the single-fault hypothesis",
+    "rows": [
+      {
+        "channels": 1,
+        "runaway": [],
+        "states": 1285,
+        "violation": false
+      },
+      {
+        "channels": 1,
+        "runaway": [
+          0
+        ],
+        "states": 1285,
+        "violation": true
+      },
+      {
+        "channels": 2,
+        "runaway": [],
+        "states": 1285,
+        "violation": false
+      },
+      {
+        "channels": 2,
+        "runaway": [
+          0
+        ],
+        "states": 1285,
+        "violation": false
+      },
+      {
+        "channels": 2,
+        "runaway": [
+          0,
+          1
+        ],
+        "states": 1285,
+        "violation": true
+      }
+    ]
+  },
+  "storage_fencing": {
+    "mutant": {
+      "old_write_after_new_write": true,
+      "states": 44,
+      "write_before_floor_ack": true
+    },
+    "profile": {
+      "old_write_after_new_write": false,
+      "states": 25,
+      "write_before_floor_ack": false
+    }
+  },
+  "timed": {
+    "B_VRF": "1691/66",
+    "formula": "(L+W)/(1-rho) + D_hold + E_max/(P_min-P_leak) + Q_ext",
+    "grid_worst": "461/18",
+    "synthetic_not_measured": true
+  }
+}

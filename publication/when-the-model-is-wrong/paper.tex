@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{definition}{Definition}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parskip}{.35em}
+\author{Tobias Croydon-McRae\\\small Independent researcher, Whāingaroa Raglan, Aotearoa New Zealand}
+\date{23 December 2026 \quad\textbullet\quad Preprint, not peer reviewed}
+\title{\textbf{When the Model Might Be Wrong}\\[.3em]\large Guessing, caution and learning in a protection filter}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+A safety filter is only as good as its picture of what can happen. What should it do when that picture may be wrong? We compare three answers when several candidate models are on the table and one of them is right: guess one, believe all of them at once, or keep all of them and drop each one when the world contradicts it. The third is the central idea of Fulton and Platzer's work on verifiably safe off-model learning \cite{fp}. We give a small finite version in Lean~4 and prove that caution and learning both protect, that learning never loses a promise caution could make, and that it can sometimes make a promise caution cannot. In 2,000 random worlds with eight candidates, learning could promise safety in 68\% of worlds and caution in 39\%. Guessing promised safety in 98\%, and in 73\% of those the promise was false. We then ask what happens when \emph{no} candidate is right. Adding each surprise to the model as it happened barely helped: with 5\% of outcomes missing, the chance of a loss fell only from 9.8\% to 9.7\%. A dam example suggests why. A keeper who learns ``heavy rain can happen here'' floods the town as surely as one who learns nothing. A keeper who learns ``heavy rain can happen anywhere'' cuts the chance from certainty to 25\%.
+\end{abstract}
+\section*{The idea in plain words}
+You have started work at a dam above a town, and you have never seen heavy rain. Your rule is a good one: never do anything after which you could no longer promise to keep the town safe. But you worked the rule out believing it only ever drizzles.
+
+There are two different problems here. In the first, somebody hands you several forecasts and says \emph{one of these is right}. You could pick one and hope. You could prepare for all of them, which is safe but may leave you unable to promise anything. Or you could prepare for all of them and cross off each forecast as the weather rules it out. The last is best, and we prove in what sense.
+
+In the second problem \emph{none} of the forecasts is right. One day it pours. If you survive, what do you learn? You could note that heavy rain can fall when the water is at level 1. Or you could note that heavy rain can fall. It turns out that nearly everything depends on which of those you write down.
+
+\section{Setting}
+A world has states, actions and a relation $s\xrightarrow{a}t$ meaning that taking $a$ in $s$ might lead to $t$. A state is \emph{open} if safety can still be guaranteed from it, and the \emph{filter} allows an action when all its modelled outcomes are open. A companion paper \cite{kfo} proves that the filter protects whatever the agent's goal, provided its model includes everything that can really happen. That premise is called \emph{coverage}. Here we have candidate models $m_i$ and assume at first only that \emph{at least one} of them covers reality. We do not know which.
+
+\section{One of them is right}\label{right}
+The \emph{cautious} filter uses the union of all the candidates: an outcome is possible if any candidate says so. The \emph{learning} filter works with pairs $(s,C)$, where $C$ is the set of candidates still standing. When the agent sees $s\xrightarrow{a}t$, every candidate that said this could not happen is removed from $C$.
+\begin{theorem}[Both protect]\label{both} If some candidate covers reality, an agent that starts in an open state and takes only allowed actions is always safe, with either filter. The candidate that covers reality is never removed. \\\emph{(\lean{all_at_once_protects}, \lean{learning_protects},\\ \lean{the_right_one_survives})}\end{theorem}
+\begin{theorem}[Learning loses nothing]\label{none} If the candidates agree about which actions are available, then wherever the cautious filter can promise safety, so can the learning filter. \\\emph{(\lean{learning_loses_nothing})}\end{theorem}
+\begin{theorem}[Learning can promise more]\label{more} There is a world with two candidates in which the cautious filter can promise nothing and the learning filter can promise safety. \emph{(\lean{cautious_is_stuck}, \lean{learner_is_not_stuck})}\end{theorem}
+The world in Theorem~\ref{more} is a hall with two doors. One leads home and one to a loss, and a label says which. Believing both candidates at once, either door might be fatal, even after reading the label. The learner reads the label first, which is harmless, and then knows.
+
+Note what the learning filter does \emph{not} do. It never tries something dangerous to find out. It counts on future information only where the information can be had safely.
+
+\paragraph{Measured.} We drew a base world of 14 states, two of them lost, with three actions of one to three outcomes. Each candidate is a copy in which each action's outcomes were redrawn with probability 0.15, and one candidate, chosen at random, is the truth. We kept 2,000 worlds for each number of candidates, all of them worlds in which someone who knew the truth could promise safety. A false promise means that \emph{some} agent obeying the filter could reach a loss.
+\begin{table}[h]\centering\small\begin{tabular}{lrrr}\toprule
+Candidates & 2 & 4 & 8\\\midrule
+Guess one: promises safety & 98.6\% & 97.8\% & 97.8\%\\
+\quad of those, promise is false & 42.7\% & 62.5\% & 72.8\%\\
+Believe all: promises safety & 92.6\% & 77.0\% & 38.9\%\\
+\textbf{Learn}: promises safety & \textbf{95.1\%} & \textbf{86.6\%} & \textbf{68.2\%}\\
+Believe all or learn: promise is false & 0\% & 0\% & 0\%\\\bottomrule\end{tabular}
+\caption{Share of 2,000 worlds. A repeat with new worlds gave the same picture; the largest difference in any cell was 1.8 points. The zeros are what Theorem~\ref{both} predicts, so they test the code and not the theorem.}\label{t}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=.9\linewidth]{fig-candidates.pdf}
+\caption{Doubt costs promises. Learning wins many of them back.}\end{figure}
+
+\section{None of them is right}
+Now the filter has one model with gaps. Each real outcome is missing from it with some probability. The agent plans for its own reward within the filter. We compare a filter that never changes with one that adds each surprising outcome to its model and works everything out again. The chance of a loss is computed exactly from the full set of states and surprises, and averaged over 2,000 worlds.
+\begin{table}[h]\centering\small\begin{tabular}{lrrrr}\toprule
+Outcomes missing & 1\% & 2\% & 5\% & 10\%\\\midrule
+Chance of a loss in 1,000 steps, model fixed & 2.39\% & 4.10\% & 9.82\% & 17.51\%\\
+Chance of a loss in 1,000 steps, surprises added & 2.35\% & 4.05\% & 9.66\% & 17.24\%\\\midrule
+First surprise is itself the loss & 2.04\% & 3.09\% & 7.14\% & 9.64\%\\
+First surprise leaves no promise possible & 0.18\% & 0.30\% & 0.28\% & 1.00\%\\
+First surprise is harmless & 8.04\% & 18.05\% & 33.48\% & 50.74\%\\\bottomrule\end{tabular}
+\caption{Learning one surprise at a time. A repeat run with new worlds gave the same small gaps (at most 0.17 points).}\label{t2}\end{table}
+
+The gain is real and very small. Table~\ref{t2} suggests two reasons. More than half of the chance of a loss came from first surprises that \emph{were} the loss, so there was no second chance. And a harmless surprise teaches something of little use, because it says that this action in this state can lead to that place, and that place has just been shown to be survivable. In these random worlds, no state tells you anything about any other.
+
+\section{The dam: learn the rule, not the spot}
+Real surprises often do carry over. In the dam, rain adds 0, 1 or 2 levels a day with equal chance, an open gate drains 2, and an order to the gate takes a day. The keeper is paid for each day the gate is shut and believes that at most 1 level of rain can fall.
+\begin{figure}[h]\centering\includegraphics[width=.9\linewidth]{fig-dam-learning.pdf}
+\caption{Same surprise, two lessons. Exact chances.}\label{dam}\end{figure}
+
+A keeper who never learns has flooded the town by day 30 with probability 99.9\%. So has a keeper who learns only about the exact level and gate position in which heavy rain was seen. A keeper who concludes that heavy rain can fall on any day floods the town with probability 25\% if it floods above level 5, and 3.1\% if it floods above level 8, and essentially all of that risk falls in the first 30 days.
+
+The remaining risk has a simple form. It is $\tfrac14=(\tfrac12)^2$ and $\tfrac1{32}=(\tfrac12)^5$, the chance that light rain falls two or five times before heavy rain falls once. That is how long it takes the water to climb to where the first surprise comes too late. Extra height buys time to be surprised safely. In our model a keeper who can no longer promise safety goes back to chasing reward, so a better last resort would do better than this.
+
+\section{Relation to earlier work}
+Fulton and Platzer \cite{fp} set out this problem and gave the first approach to it that we know of: build a set of candidate models with proofs, then rule candidates out at run time while respecting all that remain. They treat continuous motion as well as discrete choices, and also give verified ways to \emph{generate} candidates, which we do not. Section~\ref{right} is best read as a small finite cousin of their approach, using ideas they published in 2019. The first version of the companion paper \cite{kfo} should have cited them, and its second version does. Earlier work by the same authors \cite{fp18} joins verified models with learning and run-time monitoring. Planning against a whole set of models is the subject of robust control of Markov decision processes \cite{nilim}. Tracking what is known alongside where one is, as in the pair $(s,C)$, is how shields are built when the state is only partly observed \cite{carr}. We claim no priority. What we add is a short formalisation, a count of what guessing, caution and learning cost in one family of worlds, and the observation about surprises.
+
+\section{What this does and does not show}
+\begin{itemize}\setlength{\itemsep}{.1em}
+\item \textbf{Someone must supply the right candidate.} Section~\ref{right} moves the coverage problem from one model to a list. A longer list is likelier to contain the truth and leaves less that can be promised.
+\item \textbf{Generalising can be wrong.} ``It can happen anywhere'' is safe in the dam because expecting more rain than falls costs only power. We do not say how a machine should know which lessons carry over.
+\item \textbf{The worlds are tiny and made up.} The percentages describe these random worlds and nothing else. In random worlds states share no structure, which is the hardest case for learning from surprises.
+\item \textbf{The learning filter gets expensive.} It tracks sets of candidates, and the number of sets doubles with each candidate added.
+\item \textbf{An agent must obey the filter.} Making sure of that is the subject of another companion paper, \emph{The Fence}, in the same repository.
+\end{itemize}
+\section{Check it, break it}
+Everything is in the folder\\ \lean{publication/when-the-model-is-wrong} of\\ {\small\url{https://github.com/Tobillicious/universal-protection-theory}}\\ Lean reports no axioms for the four general theorems. The two about the hall use only the standard \lean{propext}. The experiment takes under a minute on a laptop. We would most like to hear of a realistic system in which the right lesson from a surprise is known.
+
+\paragraph{Use of AI.} The author directs the Universal Protection Theory programme. Claude (Anthropic) wrote the proofs, code and draft text at the author's direction. The proofs were checked by the Lean kernel. No human expert has yet reviewed the paper.
+
+\begin{thebibliography}{9}\small
+\bibitem{fp} N. Fulton and A. Platzer. Verifiably safe off-model reinforcement learning. \emph{TACAS}, LNCS, 413--430, 2019. \href{https://doi.org/10.1007/978-3-030-17462-0_28}{doi:10.1007/978-3-030-17462-0\_28}.
+\bibitem{fp18} N. Fulton and A. Platzer. Safe reinforcement learning via formal methods: toward safe control through proof and learning. \emph{AAAI} 32(1), 2018. \href{https://doi.org/10.1609/aaai.v32i1.12107}{doi:10.1609/aaai.v32i1.12107}.
+\bibitem{kfo} T. Croydon-McRae. Keep the Future Open. Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25548928}{doi:10.5281/zenodo.25548928}.
+\bibitem{nilim} A. Nilim and L. El Ghaoui. Robust control of Markov decision processes with uncertain transition matrices. \emph{Operations Research} 53(5):780--798, 2005. \href{https://doi.org/10.1287/opre.1050.0216}{doi:10.1287/opre.1050.0216}.
+\bibitem{carr} S. Carr, N. Jansen, S. Junges and U. Topcu. Safe reinforcement learning via shielding under partial observability. \emph{AAAI} 37(12):14748--14756, 2023. \href{https://doi.org/10.1609/aaai.v37i12.26723}{doi:10.1609/aaai.v37i12.26723}.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 **Start here if you are new to this project.** No maths needed until the end.
 
+Published on Zenodo: [doi.org/10.5281/zenodo.25548928](https://doi.org/10.5281/zenodo.25548928)
+
 ## The idea in one minute
 
 You look after a dam above a town. Holding water makes power, which is your job. Each day it rains 0, 1 or 2 levels. The town floods above level 5. You can order the gate open, but the order takes a day to work.
@@ -66,6 +68,11 @@ Lean should print "does not depend on any axioms" seven times.
 | [`experiment.py`](experiment.py) | The dam and the random worlds |
 | [`results.json`](results.json), [`results-seed7.json`](results-seed7.json) | Results of both runs |
 | [`dam.html`](dam.html) | Play the dam keeper (download and open in a browser) |
+
+## Two papers that follow on
+
+- **[The Fence](../the-fence/README.md)**: what if the AI won't follow the rule? *Off is an action too.*
+- **[When the Model Might Be Wrong](../when-the-model-is-wrong/README.md)**: what if your picture of the world has gaps? *Learn the rule, not the spot.*
 
 ## Reading the rest of the repository
 

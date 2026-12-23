@@ -8,7 +8,7 @@
 \setlength{\parskip}{.35em}
 \title{\textbf{Keep the Future Open}\\[.3em]\large A protection filter that holds for every goal, checked in Lean and tested on small worlds}
 \author{Tobias Croydon-McRae\\\small Independent researcher, Whāingaroa Raglan, Aotearoa New Zealand}
-\date{23 December 2026 \quad\textbullet\quad Preprint, not peer reviewed}
+\date{23 December 2026, version 1.1 \quad\textbullet\quad Preprint, not peer reviewed}
 \begin{document}\maketitle
 
 \begin{abstract}\noindent
@@ -95,12 +95,14 @@ One-step check & 12.90 & 12.90 & 14.70 & 14.71\\
 \section{Relation to earlier work}
 The open set is not new. In control theory it is the viability kernel \cite{aubin}, and restricting a system as little as possible while keeping it within a specification is the aim of supervisory control \cite{rw}. In reinforcement learning the same construction is called shielding \cite{shield}; a recent review \cite{cacm} also stresses the dependence on a model. Relative reachability \cite{rr} and attainable utility preservation \cite{aup} discourage lost options through penalties and do not need a designer to list what is protected, which our filter does. The off-switch game \cite{osg} derives deference from uncertainty about human preferences, a question we do not address.
 
+The closest earlier work on the coverage premise is by Fulton and Platzer \cite{fp}, and version 1.0 of this paper should have cited it. They begin from the same worry, that a guarantee proved for one model is not enough when the model may be wrong, and they go further than we do: they carry a \emph{set} of candidate models with proofs, and rule candidates out at run time in a way that keeps the guarantee as long as one of them is accurate. We only measure what a gap costs and offer no remedy here. A companion paper, \emph{When the Model Might Be Wrong}, follows their idea in our small setting.
+
 What we add is modest: a self-contained formalisation small enough to read in one sitting, a statement in which the model and the real world are separate objects so that coverage is a visible premise, and a measurement of what losing that premise costs in one family of worlds. We have not carried out a systematic search for earlier formalisations and claim no priority.
 
 \section{What this does and does not show}
 \begin{itemize}\setlength{\itemsep}{.1em}
-\item \textbf{It does not show that AI will be safe, or that intelligence leads to protection.} The filter has to be built in and enforced. An agent able to bypass it is outside the theorem.
-\item \textbf{Coverage is a claim about the world.} Lean cannot check it. For a deployed system it is the hardest part, and we offer no method for establishing it.
+\item \textbf{It does not show that AI will be safe, or that intelligence leads to protection.} The filter has to be built in and enforced. An agent able to bypass it is outside the theorem. What must surround the filter so that the agent's cooperation is not needed is the subject of a companion paper, \emph{The Fence}.
+\item \textbf{Coverage is a claim about the world.} Lean cannot check it. For a deployed system it is the hardest part, and we offer no method for establishing it. Fulton and Platzer \cite{fp} show one way to rely on it less.
 \item \textbf{Someone must say what is protected.} A wrong or partial definition of $\mathrm{Safe}$ gives a guarantee of the wrong thing.
 \item \textbf{Some situations have no open action.} The filter then reports that no guarantee exists and does not say what to do next.
 \item \textbf{The experiments are small and synthetic.} Fourteen-state random graphs say little about the rates to expect in real systems. Computing the open set exactly also becomes infeasible in very large worlds.
@@ -110,6 +112,8 @@ What we add is modest: a self-contained formalisation small enough to read in on
 \section{Check it, break it}
 Code, proofs and results are in the folder \lean{publication/keep-the-future-open} of the project repository:\\ {\small\url{https://github.com/Tobillicious/universal-protection-theory}}\\ Running \lean{lean ProtectionFilter.lean} takes seconds and \lean{python3 experiment.py} about a minute. The most useful replies would be an earlier formalisation we should cite, a realistic setting in which coverage can be argued for, or a definition of $\mathrm{Safe}$ that looks right and fails.
 
+\paragraph{Changes in version 1.1.} Added the citation and discussion of \cite{fp} and pointers to two companion papers, both in the \lean{publication} folder. No theorem, experiment or number has changed.
+
 \paragraph{Use of AI.} The author directs the UPT programme. Claude (Anthropic) wrote the Lean proofs, the experiment code and the draft text of this paper at the author's direction. The proofs were checked by the Lean kernel. No human expert has yet reviewed the paper.
 
 \begin{thebibliography}{9}\small
@@ -118,6 +122,7 @@ Code, proofs and results are in the folder \lean{publication/keep-the-future-ope
 \bibitem{rw} P. J. Ramadge and W. M. Wonham. Supervisory control of a class of discrete event processes. \emph{SIAM J. Control Optim.} 25(1):206--230, 1987. \href{https://doi.org/10.1137/0325013}{doi:10.1137/0325013}.
 \bibitem{shield} M. Alshiekh, R. Bloem, R. Ehlers, B. K\"onighofer, S. Niekum and U. Topcu. Safe reinforcement learning via shielding. \emph{AAAI} 32:2669--2678, 2018. \href{https://doi.org/10.1609/aaai.v32i1.11797}{doi:10.1609/aaai.v32i1.11797}.
 \bibitem{cacm} B. K\"onighofer, R. Bloem, N. Jansen, S. Junges and S. Pranger. Shields for safe reinforcement learning. \emph{Commun. ACM} 68(11):80--90, 2025. \href{https://doi.org/10.1145/3715958}{doi:10.1145/3715958}.
+\bibitem{fp} N. Fulton and A. Platzer. Verifiably safe off-model reinforcement learning. \emph{TACAS}, LNCS, 413--430, 2019. \href{https://doi.org/10.1007/978-3-030-17462-0_28}{doi:10.1007/978-3-030-17462-0\_28}.
 \bibitem{rr} V. Krakovna, L. Orseau, R. Kumar, M. Martic and S. Legg. Penalizing side effects using stepwise relative reachability. \href{https://arxiv.org/abs/1806.01186}{arXiv:1806.01186}, 2018.
 \bibitem{aup} A. M. Turner, D. Hadfield-Menell and P. Tadepalli. Conservative agency via attainable utility preservation. \emph{AIES}, 2020. \href{https://doi.org/10.1145/3375627.3375851}{doi:10.1145/3375627.3375851}.
 \bibitem{osg} D. Hadfield-Menell, A. Dragan, P. Abbeel and S. Russell. The off-switch game. \emph{IJCAI}, 220--227, 2017. \href{https://doi.org/10.24963/ijcai.2017/32}{doi:10.24963/ijcai.2017/32}.

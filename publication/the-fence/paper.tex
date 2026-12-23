@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{definition}{Definition}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parskip}{.35em}
+\author{Tobias Croydon-McRae\\\small Independent researcher, Whāingaroa Raglan, Aotearoa New Zealand}
+\date{23 December 2026 \quad\textbullet\quad Preprint, not peer reviewed}
+\title{\textbf{The Fence}\\[.3em]\large Off is an action too: stopping an agent that will not cooperate}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+A safety rule helps only if the agent cannot step around it. This paper is about the fence that holds the rule in place. The fence follows an old idea from railways and machine safety: make \emph{off} the resting state, and let power flow only while fresh permission keeps arriving. We prove in Lean~4 that (i) behind a gate which swaps any unsafe request for a safe fallback, protection does not depend on what the agent asks for, and (ii) if permits go stale after $L$ ticks, power lasts $W$ ticks per permit and drains in $D$, then everything is off by $L+W+D$ ticks after permission stops, however permits are delayed or replayed. We then show what this does not give. Cutting the power is itself an action, and it can cause the loss: a dam whose gate fails shut floods the town. We define the \emph{room} a state must have for a fence that takes $n$ ticks to act, and prove that it is exactly what is needed. In 2,000 random worlds, even when ``off'' freezes everything, the share of states with enough room fell from 100\% for an instant fence to 53\% for a delay of one step and 9\% for two. No hardware was built or tested.
+\end{abstract}
+\section*{The idea in plain words}
+A train driver's safety handle works backwards from most switches. The driver has to keep holding it. Let go, for any reason, and the train brakes. Nobody has to notice the problem and nobody has to press stop. Stopping is what happens when nothing else does.
+
+We would like the same for a powerful AI. It runs only while a separate, very simple device keeps getting fresh permission. If permission stops, or the device breaks, or a wire comes loose, the power goes.
+
+There is a catch, and it is the main point of this paper. Think of a dam above a town. If the controller loses power while the gate is shut, the gate stays shut, the rain keeps falling and the town floods. The switch worked perfectly and the town was lost. \textbf{Off is an action too.} Before relying on an off switch, we have to ask what happens next when it is used, and what can happen in the time it takes to work.
+
+\section{Where this fits}
+A companion paper, \emph{Keep the Future Open} \cite{kfo}, studies a filter that removes every action after which safety could no longer be promised. Its guarantee needs an agent that really does take only allowed actions, and it says plainly that an agent able to bypass the filter is outside the theorem. Here we ask what has to surround the filter so that the agent's cooperation is not needed.
+
+\section{The gate}
+As before, a world has states, actions, and a relation $s\xrightarrow{a}t$ meaning that taking $a$ in $s$ might lead to $t$. Fix a fallback action for each state, and a set $K$ of safe states that the fallback never leaves. The agent asks for an action. The gate passes it if every possible outcome lies in $K$, and otherwise performs the fallback.
+\begin{theorem}[Any agent at all]\label{gate} Starting in $K$, every state reached through the gate is safe, whatever the agent asks for. \emph{(\lean{gate_holds_for_any_agent})}\end{theorem}
+The proof is a short induction. The agent may be broken, mistaken or hostile, because the theorem says nothing about it. What it does assume is that the gate is the agent's only way to affect the world and that the gate's model covers what can really happen. Those are claims about engineering, and Lean cannot check them.
+
+\section{The permit that runs out}
+Suppose the gate itself, or everything behind it, must be shut down. The design has three parts.
+\begin{itemize}\setlength{\itemsep}{.1em}
+\item \textbf{The switch rests open.} All power reaches the agent's machine through a relay that closes only while it is actively driven by a continuing pulse. A pin stuck on or stuck off carries no pulse, so it opens the relay.
+\item \textbf{A small, separate controller} makes the pulse. It asks an outside authority for permission with a fresh, unpredictable question. It accepts an answer only if the question is less than $L$ ticks old, and then pulses for $W$ ticks.
+\item \textbf{Nothing else can hold the relay.} The agent may carry the messages. It can delay, drop or repeat them, but it cannot forge them or reach the controller.
+\end{itemize}
+Let $D$ be the time the relay takes to open plus the time stored energy lasts.
+\begin{theorem}[It ends]\label{ends} If no permit was issued after tick $b$, there is no power from tick $b+L+W+D$ on, whatever was delayed or replayed. With $L,W\ge 1$, some permitted history still has power at tick $b+L+W+D-2$. Without the age check there is no bound. \emph{(\lean{power_ends}, \lean{bound_is_tight}, \lean{age_check_is_needed})}\end{theorem}
+For real equipment, with a clock that may run slow by a fraction $\rho$, the same argument gives
+\[ \frac{L+W}{1-\rho}+D_{\mathrm{relay}}+\frac{E_{\max}}{P_{\min}-P_{\mathrm{leak}}}+Q, \]
+where $E_{\max}$ is the energy left behind the relay, $P_{\min}$ the least power at which the machine can still act, $P_{\mathrm{leak}}$ what leaks in, and $Q$ covers effects already sent elsewhere. This continuous version was argued on paper and not formalised. We have no measured value for any of its terms.
+
+\paragraph{Trying to break it.} A finite model of the controller, relay and stored energy was searched exhaustively, with an opponent who can delay, drop, repeat or forge messages, jam one pin and cut the controller's power once. All 1,095,183 reachable states respect the bound. Six single design changes were then tried, and each one breaks it:
+\begin{center}\small\begin{tabular}{p{.45\linewidth}p{.45\linewidth}}\toprule Change & Why it fails\\\midrule
+A steady signal can hold the relay & a stuck pin keeps the power on\\
+No age check & an old permit works for ever\\
+Permits accepted before they are final & a forged or withdrawn permit works\\
+Permits still issued after the stop & the stop never takes hold\\
+Power leaks round the relay & the relay opens and nothing happens\\
+Questions remembered through a restart, ages unsigned & the reset clock makes old permits look fresh\\\bottomrule\end{tabular}\end{center}
+The last one is easy to miss. In this model it fails even when negative ages are refused, because the restarted clock climbs back to the old value. Tying each question to the current start-up repairs it. Two relays in series also survive one that is stuck closed, but not a common fault that sticks both.
+
+\paragraph{What has already left.} Cutting power does not recall messages already sent. If a storage system must refuse late writes, it has to check permission at the moment it \emph{applies} a write. An earlier draft of this design checked on arrival, and a review found the hole: an old write admitted before the stop could be applied after it. A Lean proof of the corrected rule is in the project repository (\lean{UPTFence.lean}, theorem \lean{hold_safety}).
+
+\section{Off is an action too}\label{off}
+Let \emph{off} be one of the actions, and call a state \emph{safe to switch off} if nothing protected is lost when off is chosen for ever after.
+\begin{theorem}[The switch can be the harm]\label{harm} There is a two-state world in which working on is always safe and an instant, perfect cut causes the loss. \emph{(\lean{off_can_be_the_harm})}\end{theorem}
+Now let the fence take up to $n$ ticks, during which the agent may do anything.
+\begin{definition}[Room] A state has \emph{room} $0$ if it is safe to switch off. It has room $n+1$ if it is safe to switch off and every outcome of every action has room $n$.\end{definition}
+\begin{theorem}[Room is exactly what is needed]\label{room} Any behaviour for up to $n$ ticks followed by off for ever is safe \emph{if and only if} the starting state has room $n$. A slower fence never has more room. \\\emph{(\lean{room_is_enough}, \lean{room_is_needed}, \lean{slower_needs_more})}\end{theorem}
+Theorems \ref{ends} and \ref{room} fit together. The first says how long the fence can take. The second says which states can bear it. A gate that is to be backed by a cut must keep the world where there is room for $L+W+D$ ticks, not merely where nothing has gone wrong yet.
+
+\section{How much room is there?}
+\paragraph{The dam.} Each day it rains 0, 1 or 2 levels, an open gate drains 2, and an order takes a day to act. If a power cut leaves the gate shut, there is \emph{no} level from which cutting the power is safe, at any speed. If a power cut opens the gate, an instant fence works up to level 18 of a dam 20 high, and each extra day of delay costs two more levels (Figure~\ref{fig}, left). In the smaller dam of the companion paper, which floods above level 5, a fence that takes two days is never sure to work. The choice of what ``off'' does mattered more here than the speed of the switch.
+
+\paragraph{Random worlds.} We drew 2,000 worlds with 14 states, two of them lost, and three actions with one to three possible outcomes. In the kindest case, off freezes the world where it is. Then an instant fence always works, but only 53.3\% of the unlost states have room for a delay of one step, 9.0\% for two and 0.8\% for three (Figure~\ref{fig}, right; repeat run: 52.8, 8.6 and 0.8). If off instead lets the world drift like any other action, only 11.5\% of states are safe to switch off even instantly (repeat: 11.9\%). The computation is exact, and it was compared with trying every action sequence on 200 smaller worlds.
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig-room.pdf}
+\caption{A slower fence needs more room. Left: the dam whose gate falls open when power is cut. Right: random worlds in which off freezes everything.}\label{fig}\end{figure}
+
+These random worlds are harsh: a loss is often one or two steps away from anywhere. The percentages should not be read as estimates for real systems. The shape is the lesson, since room has to be counted from the slowest the fence can be.
+
+\section{Relation to earlier work}
+Resting in the off state is long-standing practice in railway signalling and machine safety, and permission that expires is known in computing as a lease \cite{lease}. Letting a simple trusted controller overrule a complex one is the Simplex idea \cite{simplex}, and Theorem~\ref{gate} is a small version of it and of shielding \cite{shield}. ModelPlex \cite{modelplex} derives run-time monitors that check whether a real system still fits its verified model. Safely interruptible agents \cite{interrupt} and the off-switch game \cite{osg} ask a different question, namely whether an agent will learn or choose to resist being switched off. The fence assumes it might. Room is a bounded-time version of the backward reachability used throughout control theory. We have not searched systematically for earlier statements of these results and claim no priority. What we add is putting the three parts side by side in one short checked file, and a count of what delay costs in one family of worlds.
+
+\section{What this does and does not show}
+\begin{itemize}\setlength{\itemsep}{.1em}
+\item \textbf{No hardware was built.} Every physical number is unknown until someone measures it under hostile conditions.
+\item \textbf{The agent must have no other way out.} Copies elsewhere, other power sources, and people it can persuade are all outside the fence.
+\item \textbf{Someone holds the permission.} A fence moves trust to them and does not remove it.
+\item \textbf{A fence can harm what it encloses.} If the system inside matters in its own right, every false alarm has a cost, and this paper does not weigh it.
+\item \textbf{Safe to switch off is a fact about the world.} It has to be known in advance, state by state, and that depends on a model that covers what can happen.
+\end{itemize}
+
+\section{Check it, break it}
+Everything is in the folder \lean{publication/the-fence} of\\ {\small\url{https://github.com/Tobillicious/universal-protection-theory}}\\ Lean reports no axioms for five of the eight theorems. The three about ticks use Lean's standard \lean{propext} and \lean{Quot.sound} through its arithmetic tactic. We would most like to hear of an earlier statement of Theorem~\ref{room}, or of a real system for which room has been measured.
+
+\paragraph{Use of AI.} The author directs the Universal Protection Theory programme. Claude (Anthropic) designed the fence model in October 2026 and wrote the proofs, code and draft text at the author's direction. Codex (OpenAI) reviewed the October design and found the storage fault described above. The proofs were checked by the Lean kernel. No human expert has yet reviewed the paper.
+
+\begin{thebibliography}{9}\small
+\bibitem{kfo} T. Croydon-McRae. Keep the Future Open. Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25548928}{doi:10.5281/zenodo.25548928}.
+\bibitem{lease} C. Gray and D. Cheriton. Leases: an efficient fault-tolerant mechanism for distributed file cache consistency. \emph{SOSP}, 202--210, 1989. \href{https://doi.org/10.1145/74850.74870}{doi:10.1145/74850.74870}.
+\bibitem{simplex} L. Sha. Using simplicity to control complexity. \emph{IEEE Software} 18(4):20--28, 2001. \href{https://doi.org/10.1109/ms.2001.936213}{doi:10.1109/ms.2001.936213}.
+\bibitem{shield} M. Alshiekh, R. Bloem, R. Ehlers, B. K\"onighofer, S. Niekum and U. Topcu. Safe reinforcement learning via shielding. \emph{AAAI} 32:2669--2678, 2018. \href{https://doi.org/10.1609/aaai.v32i1.11797}{doi:10.1609/aaai.v32i1.11797}.
+\bibitem{modelplex} S. Mitsch and A. Platzer. ModelPlex: verified runtime validation of verified cyber-physical system models. \emph{Formal Methods in System Design} 49:33--74, 2016. \href{https://doi.org/10.1007/s10703-016-0241-z}{doi:10.1007/s10703-016-0241-z}.
+\bibitem{interrupt} L. Orseau and S. Armstrong. Safely interruptible agents. \emph{UAI}, 2016. \href{https://www.auai.org/uai2016/proceedings/papers/68.pdf}{Paper 68}.
+\bibitem{osg} D. Hadfield-Menell, A. Dragan, P. Abbeel and S. Russell. The off-switch game. \emph{IJCAI}, 220--227, 2017. \href{https://doi.org/10.24963/ijcai.2017/32}{doi:10.24963/ijcai.2017/32}.
+\end{thebibliography}
+\end{document}
