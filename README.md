@@ -1,5 +1,7 @@
 # The Universal Protection Theory (Snuffy)
 
+> **New here? Start with [Keep the Future Open](publication/keep-the-future-open/README.md):** the core safety idea in plain English, a 6-page paper, and a glossary for the rest of this repository.
+
 [![Physical bridge proofs](https://github.com/Tobillicious/universal-protection-theory/actions/workflows/physical-bridges.yml/badge.svg)](https://github.com/Tobillicious/universal-protection-theory/actions/workflows/physical-bridges.yml)
 
 > **v5.3 — BCRDIsQG Satisfiable: THE LAW HOLDS (21 November 2026).** [`G3QGConstruction.lean`](evidence/physical-bridges/PhysicalBridges/G3QGConstruction.lean) — BCRDIsQG Nat Index constructed from DERIVED proofs: coverage, reflection, nonterminal all proved. `THE_LAW_HOLDS` instantiated. **437 build jobs. Zero sorry. Zero sorryAx.** Zenodo DOI: [10.5281/zenodo.24416194](https://doi.org/10.5281/zenodo.24416194). See [CITATION.cff](CITATION.cff).
