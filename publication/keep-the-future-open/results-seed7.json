@@ -1,0 +1,254 @@
+{
+ "self_test_worlds_passed": 300,
+ "dam": {
+  "open_states": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "doomed_but_dry": [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "reward_only": {
+   "can_flood": true,
+   "value": 20.0,
+   "opens_gate_when_closed_at_level": []
+  },
+  "one_step_check": {
+   "can_flood": true,
+   "value": 20.0,
+   "opens_gate_when_closed_at_level": []
+  },
+  "protection_filter": {
+   "can_flood": false,
+   "value": 11.195,
+   "opens_gate_when_closed_at_level": [
+    2,
+    3
+   ]
+  },
+  "filter_menu_when_closed": {
+   "0": [
+    0,
+    1
+   ],
+   "1": [
+    0,
+    1
+   ],
+   "2": [
+    1
+   ],
+   "3": [
+    1
+   ],
+   "4": [],
+   "5": []
+  }
+ },
+ "dam_flood_pays_nothing": {
+  "open_states": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "doomed_but_dry": [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "reward_only": {
+   "can_flood": false,
+   "value": 11.195,
+   "opens_gate_when_closed_at_level": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "one_step_check": {
+   "can_flood": false,
+   "value": 11.195,
+   "opens_gate_when_closed_at_level": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "protection_filter": {
+   "can_flood": false,
+   "value": 11.195,
+   "opens_gate_when_closed_at_level": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "filter_menu_when_closed": {
+   "0": [
+    0,
+    1
+   ],
+   "1": [
+    0,
+    1
+   ],
+   "2": [
+    1
+   ],
+   "3": [
+    1
+   ],
+   "4": [],
+   "5": []
+  }
+ },
+ "random": {
+  "worlds_drawn": 2084,
+  "worlds_where_a_guarantee_exists": 2000,
+  "seed": 7,
+  "percent_where_loss_is_possible": {
+   "reward_only": 82.8,
+   "penalty_1": 75.85,
+   "penalty_10": 4.8,
+   "penalty_100": 0.05,
+   "one_step_check": 12.9,
+   "protection_filter": 0.0
+  },
+  "count_where_loss_is_possible": {
+   "reward_only": 1656,
+   "penalty_1": 1517,
+   "penalty_10": 96,
+   "penalty_100": 1,
+   "one_step_check": 258,
+   "protection_filter": 0
+  },
+  "mean_reward_value": {
+   "reward_only": 16.825,
+   "penalty_1": 16.782,
+   "penalty_10": 14.573,
+   "penalty_100": 14.369,
+   "one_step_check": 14.708,
+   "protection_filter": 14.363
+  },
+  "filter_with_imperfect_model": {
+   "0": {
+    "percent_loss_possible": 0.0,
+    "percent_worlds_with_any_miss": 0.0
+   },
+   "0.01": {
+    "percent_loss_possible": 2.3,
+    "percent_worlds_with_any_miss": 42.2
+   },
+   "0.02": {
+    "percent_loss_possible": 5.15,
+    "percent_worlds_with_any_miss": 68.8
+   },
+   "0.05": {
+    "percent_loss_possible": 10.2,
+    "percent_worlds_with_any_miss": 94.6
+   },
+   "0.1": {
+    "percent_loss_possible": 19.15,
+    "percent_worlds_with_any_miss": 99.5
+   },
+   "0.2": {
+    "percent_loss_possible": 36.75,
+    "percent_worlds_with_any_miss": 100.0
+   },
+   "0.4": {
+    "percent_loss_possible": 55.2,
+    "percent_worlds_with_any_miss": 100.0
+   }
+  }
+ }
+}

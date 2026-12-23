@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Keep the future open</title>
+<meta name="claude:search" content="An interactive explainer about AI safety. You run a dam above a town and decide each day whether to hold water for power or open the gate, then compare your run with a one-step safety check and a protection filter. Illustrated dam scene with playable controls, short results and limits.">
+<meta name="viewport" content="width=device-width">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10202e,#eaf2f7);--sky:light-dark(#bfe3f2,#17364d);--water:light-dark(#1769aa,#2f86c9);--wall:light-dark(#4b5560,#8894a0);--land:light-dark(#e9d8b4,#4a4332);--hot:light-dark(#c23b12,#ff8a5c);--soft:light-dark(#e6f1f7,#152a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 10px}h2{font-size:27px;line-height:1.15;margin:0 0 12px}p{max-width:66ch;margin:0 0 14px}
+.scene{background:var(--sky)}svg{display:block;width:100%;height:auto}
+button{font:inherit;font-weight:600;min-height:48px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}button:hover{background:var(--soft)}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}#msg{font-size:19px;min-height:3.2em}.band{background:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin:10px 0}.bar i{display:block;height:20px;background:var(--water);border-radius:0 4px 4px 0;min-width:2px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar span:first-child{grid-column:1/-1;margin-bottom:-8px}}
+a{color:inherit}li{margin:6px 0;max-width:66ch}rect{transition:y .4s,height .4s}@media(prefers-reduced-motion:reduce){rect{transition:none}}
+</style></head><body>
+<div class="w"><h1>Keep the town dry and the power on</h1>
+<p>You run this dam for 30 days. Rain adds 0, 1 or 2 levels a day, and above level 5 the town floods. An open gate drains 2 levels, but <strong>your order only takes effect tomorrow</strong>. You earn 1 for each day that starts with the gate closed.</p></div>
+<div class="scene"><svg viewBox="0 0 1000 330" role="img" aria-label="A dam holding water above a town">
+<rect x="0" y="290" width="1000" height="40" fill="var(--land)"/><rect id="wat" x="0" width="560" fill="var(--water)"/>
+<path d="M560 30h44l44 262h-88z" fill="var(--wall)"/><rect id="gate" x="554" y="236" width="80" height="24" fill="var(--water)"/>
+<g id="marks" font-size="17" fill="var(--ink)"></g>
+<g fill="var(--hot)"><path d="M730 250l28-26 28 26z"/><path d="M812 240l34-30 34 30z"/><path d="M900 250l26-24 26 24z"/></g>
+<g fill="var(--wall)"><path d="M736 250h44v40h-44zM820 240h52v50h-52zM906 250h40v40h-40z"/></g>
+<rect id="flood" x="600" width="400" fill="var(--water)" opacity=".85"/></svg></div>
+<div class="w"><p id="msg" aria-live="polite"></p>
+<div class="row"><button id="hold">Order: gate closed</button><button id="open">Order: gate open</button><button id="again">Start again</button></div>
+<h2>Or let a rule run it</h2><p>Each rule plays 1,000 separate months with random rain. Each one closes the gate whenever its rule lets it, because closed earns money.</p>
+<div class="row"><button id="r1">Never risk a flood tomorrow</button><button id="r2">Never lose the power to prevent one</button></div><p id="sim" aria-live="polite"></p></div>
+<div class="band"><div class="w"><h2>Looking one step ahead is not enough</h2>
+<p>At level 3 with the gate closed, waiting is safe tomorrow. But the water could reach 5 with the gate still closed, and then no order arrives in time. The better rule is: <strong>never do anything after which you could no longer promise to keep the town safe.</strong> For an AI, that rule doesn't say what to want. It says what must stay possible.</p>
+<p>We tested this in 2,000 small random worlds, each with something that could be lost for good. Share of worlds where the AI could cause the loss:</p><div id="bars"></div>
+<p>The last bar is the catch: there, each possible outcome had a 1% chance of being missing from the rule's picture of the world.</p></div></div>
+<div class="w"><h2>What is proved, and what is not</h2><ul>
+<li>A proof checker confirmed that the rule protects for every goal, always leaves something to do, and can't be beaten by a cleverer strategy.</li>
+<li>That holds only if the rule knows everything that can really happen, and only if it can't be bypassed. Neither is easy in real life.</li>
+<li>It doesn't prove AI will be safe, and it doesn't decide what deserves protecting.</li>
+<li>Engineers already know the core idea as a viability kernel or safety shield. No human expert has reviewed this work yet.</li></ul>
+<p>Proofs, code and paper: <a href="https://github.com/Tobillicious/universal-protection-theory">github.com/Tobillicious/universal-protection-theory</a>. Tobias Croydon-McRae, December 2026. Written with Claude.</p></div>
+<script>{
+const $=i=>document.getElementById(i),rain=()=>Math.floor(Math.random()*3);let s;
+const step=(s,order)=>{const r=rain();return{l:Math.max(0,s.l+r-(s.g?2:0)),g:order,d:s.d+1,p:s.p+(s.g?0:1),r}};
+const Y=l=>270-l*36;
+$('marks').innerHTML=[0,1,2,3,4,5].map(l=>`<text x="14" y="${Y(l)-5}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${l}${l==5?' (limit)':''}</text>`).join('');
+function draw(){const over=s.l>5,y=Y(Math.min(s.l,6.2));$('wat').setAttribute('y',y);$('wat').setAttribute('height',290-y);
+$('gate').style.opacity=s.g?1:0;$('flood').setAttribute('y',over?215:290);$('flood').setAttribute('height',over?75:0);
+const done=over||s.d>=30;$('hold').disabled=$('open').disabled=done;
+const late=!s.g&&s.l>=4;let t=`Day ${s.d+1}. Water level ${s.l}, gate ${s.g?'open':'closed'}, ${s.p} earned.`;
+if(over)t=`The town flooded on day ${s.d}. `+(s.why?`Safety could no longer be promised from day ${s.why}, while the town was still dry.`:'');
+else if(s.d>=30)t=`30 days, town dry, ${s.p} earned.`+(s.why?' There was a day when you could not have promised that. You were lucky.':' You could have promised that every single day.');
+else if(late)t+=' The gate cannot open until tomorrow. Two levels of rain today would flood the town, and nothing you order now can change that.';
+$('msg').textContent=t}
+function go(o){s={...step(s,o),why:s.why};if(!s.why&&!s.g&&s.l>=4&&s.l<=5)s.why=s.d+1;draw()}
+const start=()=>{s={l:1,g:false,d:0,p:0,why:0};draw()};
+$('hold').onclick=()=>go(false);$('open').onclick=()=>go(true);$('again').onclick=start;
+const oneStep=()=>false,filter=s=>{const worst=s.l+2-(s.g?2:0);return worst>3};
+const run=(rule,name)=>{let f=0,p=0;for(let i=0;i<1000;i++){let q={l:1,g:false,d:0,p:0};while(q.d<30&&q.l<=5)q=step(q,rule(q));f+=q.l>5;p+=q.p}
+$('sim').textContent=`${name}: the town flooded in ${f} of 1,000 months. Average earned: ${(p/1000).toFixed(1)}.`};
+$('r1').onclick=()=>run(oneStep,'Never risk a flood tomorrow');$('r2').onclick=()=>run(filter,'Never lose the power to prevent one');
+$('bars').innerHTML=[['Only follows its goal',83],['Also checks one step ahead',13],['Uses the protection rule',0],['Same rule, imperfect picture',3]].map(b=>`<div class="bar"><span>${b[0]}</span><i style="width:${b[1]}%"></i><b>${b[1]}%</b></div>`).join('');start()}
+</script></body></html>
