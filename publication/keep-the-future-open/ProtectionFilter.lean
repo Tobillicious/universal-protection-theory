@@ -90,7 +90,7 @@ theorem no_cleverer_guarantee (step : Step S A) (Safe : S → Prop)
     fun t ht => ⟨s :: h, .next hp ht⟩⟩
 
 /-- 5. The filter forbids no more than it must. If every outcome of an available
-    action still admits some guaranteed-safe strategy, the action is allowed. -/
+    action still has some guaranteed-safe strategy, the action is allowed. -/
 theorem forbids_no_more_than_it_must (step : Step S A) (Safe : S → Prop)
     (s : S) (a : A) (en : Enabled step s a)
     (rescue : ∀ t, step s a t → ∃ strategy : List S → S → A,
